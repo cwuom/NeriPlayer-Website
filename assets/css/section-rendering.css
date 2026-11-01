@@ -1,0 +1,15 @@
+/* 临近视口前恢复普通布局，保留阴影、粘性定位和原有入场动效 */
+@supports (content-visibility: auto) and (contain-intrinsic-size: auto 1px) {
+  html.js[data-section-rendering]:not(.np-fallback) .station[data-render-size]:not([data-render-ready]):not(:target) {
+    content-visibility: var(--section-visibility, visible);
+    contain-intrinsic-size: auto var(--section-cache-height, var(--sh));
+    overflow-clip-margin: 128px;
+  }
+}
+
+@media print {
+  html.js[data-section-rendering]:not(.np-fallback) .station[data-render-size]:not([data-render-ready]):not(:target) {
+    content-visibility: visible;
+    contain-intrinsic-size: none;
+  }
+}

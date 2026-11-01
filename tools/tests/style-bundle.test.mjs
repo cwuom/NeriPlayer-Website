@@ -16,6 +16,7 @@ const files = [
   'app-preview.css', 'app-settings.css', 'app-song-edit.css', 'app-library.css',
   'app-home.css', 'app-motion.css', 'app-header.css', 'app-theme-transition.css',
   'dsp.css', 'app-glass.css', 'desktop.css', 'motion.css',
+  'section-layout.css', 'section-rendering.css',
 ];
 const sources = () => Promise.all(files.map(file => readFile(new URL('assets/css/' + file, root))));
 

@@ -30,7 +30,7 @@ test('checking stale startup artifacts does not overwrite their sources or gener
   const directory = await mkdtemp(join(tmpdir(), 'neriplayer-startup-scripts-'));
   try {
     await mkdir(join(directory, 'assets/js'), { recursive: true });
-    for (const name of startupScriptNames) await writeFile(join(directory, 'assets/js/' + name + '.js'), 'function ' + name + '() { return 1; }\n');
+    for (const name of startupScriptNames) await writeFile(join(directory, 'assets/js/' + name + '.js'), 'function ' + name.replaceAll('-', '_') + '() { return 1; }\n');
     await buildStartupScripts({ directory });
     const file = join(directory, 'assets/js/core.min.js');
     const original = await readFile(join(directory, 'assets/js/core.js'));

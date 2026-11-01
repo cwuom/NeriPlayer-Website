@@ -1,0 +1,2492 @@
+{
+  "schema": 1,
+  "viewportHeight": 844,
+  "widths": [
+    320,
+    340,
+    350,
+    370,
+    371,
+    390,
+    420,
+    421,
+    430,
+    431,
+    479,
+    480,
+    560,
+    561,
+    600,
+    601,
+    680,
+    681,
+    700,
+    701,
+    726,
+    727,
+    760,
+    761,
+    900,
+    901,
+    973,
+    974,
+    980,
+    981,
+    1000,
+    1040,
+    1080,
+    1081,
+    1180,
+    1181,
+    1200,
+    1201,
+    1209,
+    1210,
+    1280,
+    1440,
+    1920
+  ],
+  "sections": [
+    "themes",
+    "lyrics",
+    "sources",
+    "hifi",
+    "dsp",
+    "together",
+    "local",
+    "sync",
+    "persona",
+    "tablet",
+    "desktop",
+    "details",
+    "stack",
+    "faq"
+  ],
+  "source": {
+    "revision": "90ff9b63ee38f1f8beb87ed7bb5e061f6e7b3625",
+    "files": [
+      {
+        "path": "assets/css/base.css",
+        "sha256": "147886281911e24eed41ef9cfb6c926dbff1e1c91d75bd2f2a6163bfde0bd082"
+      },
+      {
+        "path": "assets/css/sections.css",
+        "sha256": "5a01949466656250d43b94c9defdbfab23611eb167186a16b059ad67c84df117"
+      },
+      {
+        "path": "assets/css/phone.css",
+        "sha256": "b6767a123a43f34f3b5bd35df070987c84550e3bef342a169fdb39638f290ab0"
+      },
+      {
+        "path": "assets/css/themes.css",
+        "sha256": "3d975364ed73ba7d37c24bc43e85c0df4914a0f600bed58fe26e78c5eda378b3"
+      },
+      {
+        "path": "assets/css/player-preview.css",
+        "sha256": "cdd7d570a7f10d140c11440e2c61b4bdf934edfec1bf6951dcaf68d0c714307b"
+      },
+      {
+        "path": "assets/css/app-preview.css",
+        "sha256": "7435c2aee74d8505d87adf88b5e061b5ba6c95629b3d0bf83e2e9bf3d6e06e36"
+      },
+      {
+        "path": "assets/css/app-settings.css",
+        "sha256": "1c5c39c6ac89245f567dbcfb2f80a44835d0bdd19b2f066bb09b7d0e677b0626"
+      },
+      {
+        "path": "assets/css/app-song-edit.css",
+        "sha256": "4ce2320238e282321d29ee68ce1ce9f2602c59ff870f5246ab7a4862b7ab39ba"
+      },
+      {
+        "path": "assets/css/app-library.css",
+        "sha256": "41422813713e8d65c3f27d975144d82558de262c3ae2cceb73ec4dd1b56e1677"
+      },
+      {
+        "path": "assets/css/app-home.css",
+        "sha256": "36d67b16310624aaa80ee1b2b63a86dffa62952664507ed63aae124e648dafb2"
+      },
+      {
+        "path": "assets/css/app-motion.css",
+        "sha256": "32589cfbbb0dd056db02ac32cba78ee2cc138efd744f050851220e7c7f16eab4"
+      },
+      {
+        "path": "assets/css/app-header.css",
+        "sha256": "b37850d6f3457fdae4f9afecc25afac7c8f0c1e6e158a9e4cfc13804aecfd6b6"
+      },
+      {
+        "path": "assets/css/app-theme-transition.css",
+        "sha256": "e96102620dd4d92e2d6182ac47a104ca66770c21a9de363c0968c8377f6c97a7"
+      },
+      {
+        "path": "assets/css/dsp.css",
+        "sha256": "059b60fbf7cbde84b6fddcd9e746e18f52c0d83008df966e14a745cb742bdcc7"
+      },
+      {
+        "path": "assets/css/app-glass.css",
+        "sha256": "7eac5e4ad8aef24202380360f7733712db5c59153d6eae3b451943751a43435b"
+      },
+      {
+        "path": "assets/css/desktop.css",
+        "sha256": "ec027790589c7bf8484fc651145507f22a1eda31d5aa8da74f7fed8e94cd6f80"
+      },
+      {
+        "path": "assets/css/motion.css",
+        "sha256": "c36da15f66e8a8287e025512b81a9a2327d4da196abe141d953c4950710a8321"
+      },
+      {
+        "path": "assets/css/content-fonts.css",
+        "sha256": "84123a7c5fe8cceb72caeaa5529f192c4702b3224f612ce2883bf9d1e0c3dfaf"
+      },
+      {
+        "path": "assets/css/desktop-fonts.css",
+        "sha256": "115419b6298e95f16c2c4420ca41139db8947084e4181ef8166703aa9f1d3d0c"
+      },
+      {
+        "path": "assets/css/phone-fonts.css",
+        "sha256": "cc24857d7cd9f346adab6a30c41d74809b5571c05e01c94a7dbd6c64911578c0"
+      }
+    ],
+    "html": {
+      "zh": "e80d8ed76e58f44e96386455ccf513be5b72d0a95f8fc190191c92bf60472b3d",
+      "en": "08f19b8927586726cc6be039d897be16087d94098b329d276319bf455f850d7c"
+    },
+    "signature": "5aa436c0bae8d4f4bcaa8de247ed5c0bfbf1db6dbdefdb85f7aeb12902f5b202"
+  },
+  "measurement": {
+    "browser": "156.0.4314.50",
+    "platform": "darwin",
+    "preparation": "original preview initialization, real section scrolling and loaded fonts before resizing"
+  },
+  "languages": {
+    "zh": {
+      "samples": {
+        "320": {
+          "documentHeight": 52711,
+          "heights": {
+            "themes": 1787.389375,
+            "lyrics": 2207.514375,
+            "sources": 6736.295625,
+            "hifi": 1985.670625,
+            "dsp": 3937.8425,
+            "together": 1716.764375,
+            "local": 2680.451875,
+            "sync": 2799.826875,
+            "persona": 1767.358125,
+            "tablet": 1219.264375,
+            "desktop": 5276.764375,
+            "details": 3477.045625,
+            "stack": 3725.920625,
+            "faq": 1314.87375
+          }
+        },
+        "340": {
+          "documentHeight": 51613,
+          "heights": {
+            "themes": 1787.389375,
+            "lyrics": 2132.78,
+            "sources": 6414.733125,
+            "hifi": 1851.983125,
+            "dsp": 3936.889375,
+            "together": 1671.8425,
+            "local": 2533.0925,
+            "sync": 2769.326875,
+            "persona": 1787.28,
+            "tablet": 1231.764375,
+            "desktop": 5201.139375,
+            "details": 3332.264375,
+            "stack": 3725.920625,
+            "faq": 1253.68625
+          }
+        },
+        "350": {
+          "documentHeight": 51065,
+          "heights": {
+            "themes": 1787.389375,
+            "lyrics": 2136.405,
+            "sources": 6251.733125,
+            "hifi": 1801.233125,
+            "dsp": 3878.576875,
+            "together": 1621.0925,
+            "local": 2533.0925,
+            "sync": 2672.655,
+            "persona": 1771.514375,
+            "tablet": 1238.014375,
+            "desktop": 5153.2175,
+            "details": 3299.170625,
+            "stack": 3725.920625,
+            "faq": 1223.0925
+          }
+        },
+        "370": {
+          "documentHeight": 50292,
+          "heights": {
+            "themes": 1787.389375,
+            "lyrics": 2130.24875,
+            "sources": 5978.889375,
+            "hifi": 1785.139375,
+            "dsp": 3791.483125,
+            "together": 1566.920625,
+            "local": 2481.78,
+            "sync": 2685.326875,
+            "persona": 1791.420625,
+            "tablet": 1226.014375,
+            "desktop": 5070.2175,
+            "details": 3272.983125,
+            "stack": 3697.12375,
+            "faq": 1223.0925
+          }
+        },
+        "371": {
+          "documentHeight": 50404,
+          "heights": {
+            "themes": 1915.358125,
+            "lyrics": 2132.545625,
+            "sources": 5979.201875,
+            "hifi": 1755.389375,
+            "dsp": 3793.78,
+            "together": 1566.920625,
+            "local": 2481.78,
+            "sync": 2685.951875,
+            "persona": 1793.7175,
+            "tablet": 1226.639375,
+            "desktop": 5071.4675,
+            "details": 3274.358125,
+            "stack": 3697.12375,
+            "faq": 1223.0925
+          }
+        },
+        "390": {
+          "documentHeight": 49570,
+          "heights": {
+            "themes": 1915.358125,
+            "lyrics": 2094.420625,
+            "sources": 5799.5925,
+            "hifi": 1730.014375,
+            "dsp": 3759.264375,
+            "together": 1566.920625,
+            "local": 2358.983125,
+            "sync": 2596.31125,
+            "persona": 1782.639375,
+            "tablet": 1185.2175,
+            "desktop": 4969.5925,
+            "details": 3300.420625,
+            "stack": 3697.12375,
+            "faq": 1192.49875
+          }
+        },
+        "420": {
+          "documentHeight": 48739,
+          "heights": {
+            "themes": 1886.56125,
+            "lyrics": 2042.655,
+            "sources": 5631.170625,
+            "hifi": 1663.139375,
+            "dsp": 3720.905,
+            "together": 1528.8425,
+            "local": 2294.0925,
+            "sync": 2565.905,
+            "persona": 1820.389375,
+            "tablet": 1202.7175,
+            "desktop": 4929.3425,
+            "details": 3188.43625,
+            "stack": 3669.576875,
+            "faq": 1161.905
+          }
+        },
+        "421": {
+          "documentHeight": 48614,
+          "heights": {
+            "themes": 1886.56125,
+            "lyrics": 2044.93625,
+            "sources": 5631.43625,
+            "hifi": 1663.139375,
+            "dsp": 3603.18625,
+            "together": 1528.8425,
+            "local": 2294.0925,
+            "sync": 2566.545625,
+            "persona": 1822.670625,
+            "tablet": 1203.28,
+            "desktop": 4905.0925,
+            "details": 3189.076875,
+            "stack": 3669.576875,
+            "faq": 1161.905
+          }
+        },
+        "430": {
+          "documentHeight": 48412,
+          "heights": {
+            "themes": 1886.56125,
+            "lyrics": 2009.99875,
+            "sources": 5577.37375,
+            "hifi": 1663.139375,
+            "dsp": 3620.920625,
+            "together": 1528.8425,
+            "local": 2267.28,
+            "sync": 2572.18625,
+            "persona": 1840.405,
+            "tablet": 1208.3425,
+            "desktop": 4810.7175,
+            "details": 3194.889375,
+            "stack": 3669.576875,
+            "faq": 1100.7175
+          }
+        },
+        "431": {
+          "documentHeight": 48420,
+          "heights": {
+            "themes": 1904.8425,
+            "lyrics": 2012.28,
+            "sources": 5577.655,
+            "hifi": 1663.139375,
+            "dsp": 3623.201875,
+            "together": 1528.8425,
+            "local": 2267.28,
+            "sync": 2572.826875,
+            "persona": 1842.68625,
+            "tablet": 1208.905,
+            "desktop": 4811.8425,
+            "details": 3195.545625,
+            "stack": 3669.576875,
+            "faq": 1100.7175
+          }
+        },
+        "479": {
+          "documentHeight": 47213,
+          "heights": {
+            "themes": 1881.2175,
+            "lyrics": 1978.295625,
+            "sources": 5396.405,
+            "hifi": 1602.514375,
+            "dsp": 3538.405,
+            "together": 1503.4675,
+            "local": 2213.655,
+            "sync": 2464.28,
+            "persona": 1820.701875,
+            "tablet": 1179.155,
+            "desktop": 4701.576875,
+            "details": 3199.74875,
+            "stack": 3602.701875,
+            "faq": 1039.53
+          }
+        },
+        "480": {
+          "documentHeight": 45608,
+          "heights": {
+            "themes": 1881.2175,
+            "lyrics": 1978.295625,
+            "sources": 5396.670625,
+            "hifi": 1602.514375,
+            "dsp": 3538.405,
+            "together": 1503.4675,
+            "local": 2213.655,
+            "sync": 2464.889375,
+            "persona": 1820.701875,
+            "tablet": 1179.701875,
+            "desktop": 4683.983125,
+            "details": 3200.37375,
+            "stack": 2042.701875,
+            "faq": 1039.53
+          }
+        },
+        "560": {
+          "documentHeight": 44115,
+          "heights": {
+            "themes": 1881.2175,
+            "lyrics": 1921.74875,
+            "sources": 5186.951875,
+            "hifi": 1475.639375,
+            "dsp": 3435.639375,
+            "together": 1386.826875,
+            "local": 2135.858125,
+            "sync": 2466.139375,
+            "persona": 1767.405,
+            "tablet": 1147.78,
+            "desktop": 4609.7175,
+            "details": 3198.420625,
+            "stack": 2042.701875,
+            "faq": 947.74875
+          }
+        },
+        "561": {
+          "documentHeight": 44106,
+          "heights": {
+            "themes": 1881.2175,
+            "lyrics": 1921.74875,
+            "sources": 5187.2175,
+            "hifi": 1475.639375,
+            "dsp": 3435.639375,
+            "together": 1386.826875,
+            "local": 2135.858125,
+            "sync": 2466.74875,
+            "persona": 1767.405,
+            "tablet": 1148.3425,
+            "desktop": 4591.3425,
+            "details": 3199.06125,
+            "stack": 2042.701875,
+            "faq": 947.74875
+          }
+        },
+        "600": {
+          "documentHeight": 43517,
+          "heights": {
+            "themes": 1852.420625,
+            "lyrics": 1871.18625,
+            "sources": 4967.233125,
+            "hifi": 1475.639375,
+            "dsp": 3384.889375,
+            "together": 1336.076875,
+            "local": 2135.858125,
+            "sync": 2462.451875,
+            "persona": 1742.905,
+            "tablet": 1170.28,
+            "desktop": 4523.7175,
+            "details": 3141.826875,
+            "stack": 2042.701875,
+            "faq": 947.74875
+          }
+        },
+        "601": {
+          "documentHeight": 43141,
+          "heights": {
+            "themes": 1724.451875,
+            "lyrics": 1871.18625,
+            "sources": 4967.514375,
+            "hifi": 1475.639375,
+            "dsp": 3384.889375,
+            "together": 1336.076875,
+            "local": 2135.858125,
+            "sync": 2463.076875,
+            "persona": 1742.905,
+            "tablet": 1170.8425,
+            "desktop": 4501.2175,
+            "details": 3142.483125,
+            "stack": 2042.701875,
+            "faq": 947.74875
+          }
+        },
+        "680": {
+          "documentHeight": 42592,
+          "heights": {
+            "themes": 1724.451875,
+            "lyrics": 1843.43625,
+            "sources": 4802.326875,
+            "hifi": 1421.4675,
+            "dsp": 3256.0925,
+            "together": 1336.076875,
+            "local": 2084.545625,
+            "sync": 2459.12375,
+            "persona": 1718.405,
+            "tablet": 1215.28,
+            "desktop": 4487.0925,
+            "details": 3166.701875,
+            "stack": 2042.701875,
+            "faq": 947.74875
+          }
+        },
+        "681": {
+          "documentHeight": 39536,
+          "heights": {
+            "themes": 1724.451875,
+            "lyrics": 1844.28,
+            "sources": 4261.78,
+            "hifi": 1313.28,
+            "dsp": 3094.93625,
+            "together": 1366.076875,
+            "local": 1373.170625,
+            "sync": 2254.951875,
+            "persona": 1718.405,
+            "tablet": 1027.0925,
+            "desktop": 4360.358125,
+            "details": 2119.8425,
+            "stack": 2042.701875,
+            "faq": 947.74875
+          }
+        },
+        "700": {
+          "documentHeight": 39415,
+          "heights": {
+            "themes": 1724.451875,
+            "lyrics": 1844.28,
+            "sources": 4242.405,
+            "hifi": 1313.28,
+            "dsp": 3094.93625,
+            "together": 1366.076875,
+            "local": 1351.920625,
+            "sync": 2242.155,
+            "persona": 1693.905,
+            "tablet": 1037.78,
+            "desktop": 4356.358125,
+            "details": 2127.858125,
+            "stack": 2042.701875,
+            "faq": 947.74875
+          }
+        },
+        "701": {
+          "documentHeight": 38683,
+          "heights": {
+            "themes": 989.655,
+            "lyrics": 1844.28,
+            "sources": 4242.7175,
+            "hifi": 1313.28,
+            "dsp": 3094.93625,
+            "together": 1366.076875,
+            "local": 1351.920625,
+            "sync": 2242.7175,
+            "persona": 1693.905,
+            "tablet": 1038.3425,
+            "desktop": 4357.514375,
+            "details": 2128.295625,
+            "stack": 2042.701875,
+            "faq": 947.74875
+          }
+        },
+        "726": {
+          "documentHeight": 38633,
+          "heights": {
+            "themes": 989.655,
+            "lyrics": 1793.78,
+            "sources": 4224.295625,
+            "hifi": 1313.53,
+            "dsp": 3069.81125,
+            "together": 1366.326875,
+            "local": 1351.920625,
+            "sync": 2257.31125,
+            "persona": 1694.155,
+            "tablet": 1052.405,
+            "desktop": 4361.608125,
+            "details": 2132.014375,
+            "stack": 2042.701875,
+            "faq": 947.74875
+          }
+        },
+        "727": {
+          "documentHeight": 38157,
+          "heights": {
+            "themes": 989.655,
+            "lyrics": 1793.87375,
+            "sources": 4225.155,
+            "hifi": 1313.62375,
+            "dsp": 3069.905,
+            "together": 1366.420625,
+            "local": 1351.920625,
+            "sync": 2258.014375,
+            "persona": 1694.24875,
+            "tablet": 1052.9675,
+            "desktop": 4362.905,
+            "details": 2132.451875,
+            "stack": 1562.701875,
+            "faq": 947.74875
+          }
+        },
+        "760": {
+          "documentHeight": 38016,
+          "heights": {
+            "themes": 962.983125,
+            "lyrics": 1772.326875,
+            "sources": 4222.405,
+            "hifi": 1317.06125,
+            "dsp": 3048.358125,
+            "together": 1370.24875,
+            "local": 1328.483125,
+            "sync": 2256.139375,
+            "persona": 1698.076875,
+            "tablet": 1072.5925,
+            "desktop": 4380.295625,
+            "details": 2120.62375,
+            "stack": 1536.2175,
+            "faq": 948.81125
+          }
+        },
+        "761": {
+          "documentHeight": 38297,
+          "heights": {
+            "themes": 963.076875,
+            "lyrics": 1772.483125,
+            "sources": 4223.139375,
+            "hifi": 1317.170625,
+            "dsp": 3324.389375,
+            "together": 1370.405,
+            "local": 1328.53,
+            "sync": 2256.905,
+            "persona": 1698.233125,
+            "tablet": 1073.201875,
+            "desktop": 4381.608125,
+            "details": 2121.0925,
+            "stack": 1536.264375,
+            "faq": 948.858125
+          }
+        },
+        "900": {
+          "documentHeight": 38134,
+          "heights": {
+            "themes": 977.451875,
+            "lyrics": 1770.045625,
+            "sources": 4243.014375,
+            "hifi": 1334.358125,
+            "dsp": 3294.014375,
+            "together": 1393.155,
+            "local": 1271.826875,
+            "sync": 2206.405,
+            "persona": 1720.983125,
+            "tablet": 1134.076875,
+            "desktop": 4432.06125,
+            "details": 2140.18625,
+            "stack": 1543.451875,
+            "faq": 956.045625
+          }
+        },
+        "901": {
+          "documentHeight": 38110,
+          "heights": {
+            "themes": 968.405,
+            "lyrics": 1770.18625,
+            "sources": 4243.733125,
+            "hifi": 1334.4675,
+            "dsp": 3294.155,
+            "together": 1393.295625,
+            "local": 1271.87375,
+            "sync": 2207.139375,
+            "persona": 1721.12375,
+            "tablet": 1134.68625,
+            "desktop": 4411.920625,
+            "details": 2140.655,
+            "stack": 1543.49875,
+            "faq": 956.0925
+          }
+        },
+        "973": {
+          "documentHeight": 38351,
+          "heights": {
+            "themes": 975.81125,
+            "lyrics": 1781.951875,
+            "sources": 4286.655,
+            "hifi": 1343.358125,
+            "dsp": 3305.920625,
+            "together": 1405.06125,
+            "local": 1248.764375,
+            "sync": 2236.483125,
+            "persona": 1732.889375,
+            "tablet": 1178.889375,
+            "desktop": 4451.608125,
+            "details": 2174.78,
+            "stack": 1547.201875,
+            "faq": 959.795625
+          }
+        },
+        "974": {
+          "documentHeight": 38118,
+          "heights": {
+            "themes": 975.905,
+            "lyrics": 1782.139375,
+            "sources": 4287.74875,
+            "hifi": 1343.49875,
+            "dsp": 3306.108125,
+            "together": 1405.24875,
+            "local": 1248.81125,
+            "sync": 2237.28,
+            "persona": 1733.076875,
+            "tablet": 1179.514375,
+            "desktop": 4453.170625,
+            "details": 2175.24875,
+            "stack": 1307.24875,
+            "faq": 959.8425
+          }
+        },
+        "980": {
+          "documentHeight": 38156,
+          "heights": {
+            "themes": 976.53,
+            "lyrics": 1783.0925,
+            "sources": 4293.670625,
+            "hifi": 1344.2175,
+            "dsp": 3307.06125,
+            "together": 1406.201875,
+            "local": 1249.12375,
+            "sync": 2241.78,
+            "persona": 1734.03,
+            "tablet": 1183.18625,
+            "desktop": 4462.12375,
+            "details": 2178.076875,
+            "stack": 1307.56125,
+            "faq": 960.155
+          }
+        },
+        "981": {
+          "documentHeight": 34249,
+          "heights": {
+            "themes": 976.62375,
+            "lyrics": 1190.201875,
+            "sources": 4243.795625,
+            "hifi": 1252.264375,
+            "dsp": 2707.358125,
+            "together": 909.420625,
+            "local": 1100.889375,
+            "sync": 1761.795625,
+            "persona": 1042.826875,
+            "tablet": 1183.795625,
+            "desktop": 4417.170625,
+            "details": 2178.545625,
+            "stack": 1307.608125,
+            "faq": 960.201875
+          }
+        },
+        "1000": {
+          "documentHeight": 34196,
+          "heights": {
+            "themes": 978.5925,
+            "lyrics": 1162.56125,
+            "sources": 4262.2175,
+            "hifi": 1254.62375,
+            "dsp": 2709.7175,
+            "together": 911.78,
+            "local": 1035.170625,
+            "sync": 1765.53,
+            "persona": 1045.18625,
+            "tablet": 1195.4675,
+            "desktop": 4445.81125,
+            "details": 2180.733125,
+            "stack": 1308.5925,
+            "faq": 961.18625
+          }
+        },
+        "1040": {
+          "documentHeight": 34040,
+          "heights": {
+            "themes": 982.7175,
+            "lyrics": 1143.49875,
+            "sources": 4248.99875,
+            "hifi": 1243.4675,
+            "dsp": 2689.451875,
+            "together": 916.7175,
+            "local": 997.43625,
+            "sync": 1750.420625,
+            "persona": 1040.28,
+            "tablet": 1221.389375,
+            "desktop": 4509.733125,
+            "details": 2199.670625,
+            "stack": 1310.655,
+            "faq": 963.24875
+          }
+        },
+        "1080": {
+          "documentHeight": 34050,
+          "heights": {
+            "themes": 986.8425,
+            "lyrics": 1121.889375,
+            "sources": 4288.99875,
+            "hifi": 1248.405,
+            "dsp": 2673.155,
+            "together": 896.28,
+            "local": 999.49875,
+            "sync": 1760.670625,
+            "persona": 1045.2175,
+            "tablet": 1247.31125,
+            "desktop": 4554.53,
+            "details": 2218.639375,
+            "stack": 1312.7175,
+            "faq": 965.31125
+          }
+        },
+        "1081": {
+          "documentHeight": 32810,
+          "heights": {
+            "themes": 986.905,
+            "lyrics": 1122.014375,
+            "sources": 4289.858125,
+            "hifi": 988.12375,
+            "dsp": 2497.06125,
+            "together": 896.37375,
+            "local": 999.53,
+            "sync": 1760.889375,
+            "persona": 1045.31125,
+            "tablet": 1247.93625,
+            "desktop": 3747.358125,
+            "details": 2219.0925,
+            "stack": 1312.74875,
+            "faq": 965.3425
+          }
+        },
+        "1180": {
+          "documentHeight": 32735,
+          "heights": {
+            "themes": 968.326875,
+            "lyrics": 1099.295625,
+            "sources": 4315.951875,
+            "hifi": 949.608125,
+            "dsp": 2464.3425,
+            "together": 872.0925,
+            "local": 980.139375,
+            "sync": 1786.31125,
+            "persona": 1057.545625,
+            "tablet": 1291.358125,
+            "desktop": 3714.2175,
+            "details": 2242.014375,
+            "stack": 1317.858125,
+            "faq": 988.264375
+          }
+        },
+        "1181": {
+          "documentHeight": 31082,
+          "heights": {
+            "themes": 968.451875,
+            "lyrics": 1099.451875,
+            "sources": 3896.076875,
+            "hifi": 949.764375,
+            "dsp": 2462.905,
+            "together": 872.24875,
+            "local": 980.201875,
+            "sync": 1681.74875,
+            "persona": 1057.701875,
+            "tablet": 925.201875,
+            "desktop": 3714.74875,
+            "details": 1478.264375,
+            "stack": 1317.920625,
+            "faq": 988.701875
+          }
+        },
+        "1200": {
+          "documentHeight": 31116,
+          "heights": {
+            "themes": 970.389375,
+            "lyrics": 1101.764375,
+            "sources": 3910.3425,
+            "hifi": 952.076875,
+            "dsp": 2414.87375,
+            "together": 874.56125,
+            "local": 981.170625,
+            "sync": 1686.56125,
+            "persona": 1060.014375,
+            "tablet": 938.68625,
+            "desktop": 3723.795625,
+            "details": 1484.655,
+            "stack": 1318.889375,
+            "faq": 996.045625
+          }
+        },
+        "1201": {
+          "documentHeight": 31194,
+          "heights": {
+            "themes": 1043.639375,
+            "lyrics": 1101.920625,
+            "sources": 3911.28,
+            "hifi": 952.233125,
+            "dsp": 2415.108125,
+            "together": 874.7175,
+            "local": 981.233125,
+            "sync": 1686.87375,
+            "persona": 1060.170625,
+            "tablet": 939.405,
+            "desktop": 3724.170625,
+            "details": 1485.03,
+            "stack": 1318.951875,
+            "faq": 996.483125
+          }
+        },
+        "1209": {
+          "documentHeight": 31192,
+          "heights": {
+            "themes": 1044.451875,
+            "lyrics": 1102.889375,
+            "sources": 3917.2175,
+            "hifi": 953.201875,
+            "dsp": 2392.795625,
+            "together": 875.68625,
+            "local": 981.639375,
+            "sync": 1688.905,
+            "persona": 1061.139375,
+            "tablet": 945.0925,
+            "desktop": 3726.451875,
+            "details": 1487.93625,
+            "stack": 1319.358125,
+            "faq": 999.326875
+          }
+        },
+        "1210": {
+          "documentHeight": 31050,
+          "heights": {
+            "themes": 1044.545625,
+            "lyrics": 1102.99875,
+            "sources": 3892.483125,
+            "hifi": 953.31125,
+            "dsp": 2392.9675,
+            "together": 875.795625,
+            "local": 981.68625,
+            "sync": 1689.12375,
+            "persona": 1061.24875,
+            "tablet": 945.795625,
+            "desktop": 3726.7175,
+            "details": 1488.295625,
+            "stack": 1199.405,
+            "faq": 999.74875
+          }
+        },
+        "1280": {
+          "documentHeight": 31250,
+          "heights": {
+            "themes": 1051.764375,
+            "lyrics": 1111.670625,
+            "sources": 3945.62375,
+            "hifi": 961.983125,
+            "dsp": 2406.108125,
+            "together": 884.4675,
+            "local": 985.295625,
+            "sync": 1707.155,
+            "persona": 1069.920625,
+            "tablet": 958.03,
+            "desktop": 3747.014375,
+            "details": 1495.045625,
+            "stack": 1203.014375,
+            "faq": 1026.233125
+          }
+        },
+        "1440": {
+          "documentHeight": 31881,
+          "heights": {
+            "themes": 1065.951875,
+            "lyrics": 1126.201875,
+            "sources": 4015.951875,
+            "hifi": 976.514375,
+            "dsp": 2517.9675,
+            "together": 898.99875,
+            "local": 995.983125,
+            "sync": 1727.99875,
+            "persona": 1084.451875,
+            "tablet": 971.201875,
+            "desktop": 3844.12375,
+            "details": 1505.733125,
+            "stack": 1217.295625,
+            "faq": 1040.233125
+          }
+        },
+        "1920": {
+          "documentHeight": 31882,
+          "heights": {
+            "themes": 1065.951875,
+            "lyrics": 1126.201875,
+            "sources": 4015.951875,
+            "hifi": 976.514375,
+            "dsp": 2517.9675,
+            "together": 898.99875,
+            "local": 995.983125,
+            "sync": 1727.99875,
+            "persona": 1084.451875,
+            "tablet": 971.201875,
+            "desktop": 3844.12375,
+            "details": 1505.733125,
+            "stack": 1217.295625,
+            "faq": 1040.233125
+          }
+        }
+      },
+      "validation": {
+        "360": {
+          "documentHeight": 50628,
+          "heights": {
+            "themes": 1787.389375,
+            "lyrics": 2108.045625,
+            "sources": 6066.451875,
+            "hifi": 1801.233125,
+            "dsp": 3820.03,
+            "together": 1592.295625,
+            "local": 2481.78,
+            "sync": 2678.983125,
+            "persona": 1769.2175,
+            "tablet": 1244.264375,
+            "desktop": 5110.8425,
+            "details": 3286.0925,
+            "stack": 3697.12375,
+            "faq": 1223.0925
+          }
+        },
+        "800": {
+          "documentHeight": 38141,
+          "heights": {
+            "themes": 967.108125,
+            "lyrics": 1753.68625,
+            "sources": 4228.108125,
+            "hifi": 1321.99875,
+            "dsp": 3305.405,
+            "together": 1376.795625,
+            "local": 1293.4675,
+            "sync": 2235.795625,
+            "persona": 1704.62375,
+            "tablet": 1072.655,
+            "desktop": 4369.545625,
+            "details": 2139.576875,
+            "stack": 1538.28,
+            "faq": 950.87375
+          }
+        },
+        "1024": {
+          "documentHeight": 34179,
+          "heights": {
+            "themes": 981.06125,
+            "lyrics": 1141.045625,
+            "sources": 4260.733125,
+            "hifi": 1241.483125,
+            "dsp": 2714.201875,
+            "together": 914.733125,
+            "local": 1021.108125,
+            "sync": 1771.670625,
+            "persona": 1038.295625,
+            "tablet": 1211.03,
+            "desktop": 4484.18625,
+            "details": 2192.108125,
+            "stack": 1309.826875,
+            "faq": 962.420625
+          }
+        }
+      }
+    },
+    "en": {
+      "samples": {
+        "320": {
+          "documentHeight": 62061,
+          "heights": {
+            "themes": 1888.155,
+            "lyrics": 2669.2175,
+            "sources": 8260.5925,
+            "hifi": 2589.670625,
+            "dsp": 4776.233125,
+            "together": 2015.53,
+            "local": 3470.93625,
+            "sync": 3259.045625,
+            "persona": 1961.8425,
+            "tablet": 1433.983125,
+            "desktop": 6426.28,
+            "details": 4121.264375,
+            "stack": 3792.795625,
+            "faq": 1781.264375
+          }
+        },
+        "340": {
+          "documentHeight": 59878,
+          "heights": {
+            "themes": 1859.358125,
+            "lyrics": 2565.889375,
+            "sources": 7788.7175,
+            "hifi": 2458.420625,
+            "dsp": 4599.4675,
+            "together": 1871.576875,
+            "local": 3342.764375,
+            "sync": 3146.358125,
+            "persona": 1963.076875,
+            "tablet": 1393.18625,
+            "desktop": 6232.9675,
+            "details": 3962.53,
+            "stack": 3792.795625,
+            "faq": 1597.701875
+          }
+        },
+        "350": {
+          "documentHeight": 58931,
+          "heights": {
+            "themes": 1859.358125,
+            "lyrics": 2563.014375,
+            "sources": 7518.78,
+            "hifi": 2433.045625,
+            "dsp": 4498.53,
+            "together": 1871.576875,
+            "local": 3186.7175,
+            "sync": 3049.514375,
+            "persona": 1960.889375,
+            "tablet": 1399.43625,
+            "desktop": 6186.0925,
+            "details": 3847.014375,
+            "stack": 3754.7175,
+            "faq": 1597.701875
+          }
+        },
+        "370": {
+          "documentHeight": 57358,
+          "heights": {
+            "themes": 1839.81125,
+            "lyrics": 2477.8425,
+            "sources": 7138.81125,
+            "hifi": 2266.18625,
+            "dsp": 4436.81125,
+            "together": 1773.3425,
+            "local": 2980.545625,
+            "sync": 3011.43625,
+            "persona": 1956.295625,
+            "tablet": 1411.93625,
+            "desktop": 6054.53,
+            "details": 3713.0925,
+            "stack": 3754.7175,
+            "faq": 1567.108125
+          }
+        },
+        "371": {
+          "documentHeight": 57390,
+          "heights": {
+            "themes": 1967.78,
+            "lyrics": 2480.139375,
+            "sources": 7139.12375,
+            "hifi": 2236.43625,
+            "dsp": 4420.420625,
+            "together": 1773.3425,
+            "local": 2980.545625,
+            "sync": 3012.06125,
+            "persona": 1958.5925,
+            "tablet": 1412.56125,
+            "desktop": 6012.608125,
+            "details": 3714.4675,
+            "stack": 3754.7175,
+            "faq": 1567.108125
+          }
+        },
+        "390": {
+          "documentHeight": 56138,
+          "heights": {
+            "themes": 1944.155,
+            "lyrics": 2397.24875,
+            "sources": 6864.155,
+            "hifi": 2110.0925,
+            "dsp": 4366.905,
+            "together": 1773.3425,
+            "local": 2794.81125,
+            "sync": 3001.0925,
+            "persona": 1947.514375,
+            "tablet": 1424.43625,
+            "desktop": 5864.483125,
+            "details": 3715.8425,
+            "stack": 3725.920625,
+            "faq": 1437.24875
+          }
+        },
+        "420": {
+          "documentHeight": 54765,
+          "heights": {
+            "themes": 1915.358125,
+            "lyrics": 2406.37375,
+            "sources": 6538.9675,
+            "hifi": 2030.545625,
+            "dsp": 4285.0925,
+            "together": 1722.5925,
+            "local": 2743.31125,
+            "sync": 2854.108125,
+            "persona": 1985.264375,
+            "tablet": 1388.639375,
+            "desktop": 5692.670625,
+            "details": 3620.43625,
+            "stack": 3725.920625,
+            "faq": 1376.06125
+          }
+        },
+        "421": {
+          "documentHeight": 54636,
+          "heights": {
+            "themes": 1915.358125,
+            "lyrics": 2408.655,
+            "sources": 6539.233125,
+            "hifi": 2030.545625,
+            "dsp": 4167.37375,
+            "together": 1722.5925,
+            "local": 2743.31125,
+            "sync": 2854.74875,
+            "persona": 1987.545625,
+            "tablet": 1369.201875,
+            "desktop": 5693.795625,
+            "details": 3621.076875,
+            "stack": 3725.920625,
+            "faq": 1376.06125
+          }
+        },
+        "430": {
+          "documentHeight": 54326,
+          "heights": {
+            "themes": 1915.358125,
+            "lyrics": 2373.905,
+            "sources": 6490.9675,
+            "hifi": 2030.545625,
+            "dsp": 4165.56125,
+            "together": 1722.5925,
+            "local": 2743.31125,
+            "sync": 2831.5925,
+            "persona": 1967.201875,
+            "tablet": 1374.264375,
+            "desktop": 5617.74875,
+            "details": 3573.264375,
+            "stack": 3725.920625,
+            "faq": 1345.4675
+          }
+        },
+        "431": {
+          "documentHeight": 54276,
+          "heights": {
+            "themes": 1933.639375,
+            "lyrics": 2376.18625,
+            "sources": 6463.49875,
+            "hifi": 2030.545625,
+            "dsp": 4167.8425,
+            "together": 1722.5925,
+            "local": 2743.31125,
+            "sync": 2832.233125,
+            "persona": 1969.483125,
+            "tablet": 1374.826875,
+            "desktop": 5591.12375,
+            "details": 3573.920625,
+            "stack": 3725.920625,
+            "faq": 1345.4675
+          }
+        },
+        "479": {
+          "documentHeight": 52060,
+          "heights": {
+            "themes": 1933.639375,
+            "lyrics": 2290.28,
+            "sources": 6062.233125,
+            "hifi": 1889.108125,
+            "dsp": 3983.108125,
+            "together": 1646.4675,
+            "local": 2566.139375,
+            "sync": 2719.451875,
+            "persona": 1912.889375,
+            "tablet": 1320.139375,
+            "desktop": 5369.639375,
+            "details": 3507.93625,
+            "stack": 3669.576875,
+            "faq": 1253.68625
+          }
+        },
+        "480": {
+          "documentHeight": 50553,
+          "heights": {
+            "themes": 1933.639375,
+            "lyrics": 2252.201875,
+            "sources": 6062.49875,
+            "hifi": 1889.108125,
+            "dsp": 3983.108125,
+            "together": 1646.4675,
+            "local": 2566.139375,
+            "sync": 2720.06125,
+            "persona": 1912.889375,
+            "tablet": 1320.68625,
+            "desktop": 5370.733125,
+            "details": 3508.56125,
+            "stack": 2196.483125,
+            "faq": 1253.68625
+          }
+        },
+        "560": {
+          "documentHeight": 48119,
+          "heights": {
+            "themes": 1904.8425,
+            "lyrics": 2086.608125,
+            "sources": 5582.06125,
+            "hifi": 1746.108125,
+            "dsp": 3786.43625,
+            "together": 1491.74875,
+            "local": 2399.076875,
+            "sync": 2669.06125,
+            "persona": 1845.201875,
+            "tablet": 1267.889375,
+            "desktop": 5170.608125,
+            "details": 3386.108125,
+            "stack": 2138.545625,
+            "faq": 1161.905
+          }
+        },
+        "561": {
+          "documentHeight": 48086,
+          "heights": {
+            "themes": 1904.8425,
+            "lyrics": 2086.608125,
+            "sources": 5582.326875,
+            "hifi": 1746.108125,
+            "dsp": 3786.43625,
+            "together": 1491.74875,
+            "local": 2399.076875,
+            "sync": 2669.670625,
+            "persona": 1845.201875,
+            "tablet": 1268.451875,
+            "desktop": 5127.733125,
+            "details": 3386.74875,
+            "stack": 2138.545625,
+            "faq": 1161.905
+          }
+        },
+        "600": {
+          "documentHeight": 47582,
+          "heights": {
+            "themes": 1904.8425,
+            "lyrics": 2056.608125,
+            "sources": 5539.9675,
+            "hifi": 1717.31125,
+            "dsp": 3717.514375,
+            "together": 1491.74875,
+            "local": 2374.389375,
+            "sync": 2614.62375,
+            "persona": 1820.701875,
+            "tablet": 1247.201875,
+            "desktop": 5077.920625,
+            "details": 3385.12375,
+            "stack": 2109.576875,
+            "faq": 1161.905
+          }
+        },
+        "601": {
+          "documentHeight": 47177,
+          "heights": {
+            "themes": 1776.87375,
+            "lyrics": 2056.608125,
+            "sources": 5540.24875,
+            "hifi": 1691.93625,
+            "dsp": 3717.514375,
+            "together": 1491.74875,
+            "local": 2374.389375,
+            "sync": 2615.24875,
+            "persona": 1820.701875,
+            "tablet": 1247.764375,
+            "desktop": 5079.045625,
+            "details": 3358.9675,
+            "stack": 2109.576875,
+            "faq": 1161.905
+          }
+        },
+        "680": {
+          "documentHeight": 46065,
+          "heights": {
+            "themes": 1776.87375,
+            "lyrics": 1978.295625,
+            "sources": 5378.93625,
+            "hifi": 1691.93625,
+            "dsp": 3607.62375,
+            "together": 1491.74875,
+            "local": 2265.155,
+            "sync": 2565.545625,
+            "persona": 1820.701875,
+            "tablet": 1292.201875,
+            "desktop": 4974.920625,
+            "details": 3329.56125,
+            "stack": 2042.701875,
+            "faq": 1039.53
+          }
+        },
+        "681": {
+          "documentHeight": 43621,
+          "heights": {
+            "themes": 1776.87375,
+            "lyrics": 1979.139375,
+            "sources": 4881.576875,
+            "hifi": 1583.74875,
+            "dsp": 3466.4675,
+            "together": 1521.74875,
+            "local": 1820.139375,
+            "sync": 2361.37375,
+            "persona": 1820.701875,
+            "tablet": 1148.514375,
+            "desktop": 4920.18625,
+            "details": 2409.905,
+            "stack": 2042.701875,
+            "faq": 1039.53
+          }
+        },
+        "700": {
+          "documentHeight": 43343,
+          "heights": {
+            "themes": 1776.87375,
+            "lyrics": 1979.139375,
+            "sources": 4840.608125,
+            "hifi": 1583.74875,
+            "dsp": 3388.2175,
+            "together": 1521.74875,
+            "local": 1768.826875,
+            "sync": 2372.201875,
+            "persona": 1820.701875,
+            "tablet": 1134.701875,
+            "desktop": 4911.56125,
+            "details": 2396.326875,
+            "stack": 2042.701875,
+            "faq": 1039.53
+          }
+        },
+        "701": {
+          "documentHeight": 42560,
+          "heights": {
+            "themes": 1018.451875,
+            "lyrics": 1979.139375,
+            "sources": 4840.920625,
+            "hifi": 1583.74875,
+            "dsp": 3388.2175,
+            "together": 1521.74875,
+            "local": 1741.53,
+            "sync": 2372.764375,
+            "persona": 1820.701875,
+            "tablet": 1135.264375,
+            "desktop": 4912.7175,
+            "details": 2396.764375,
+            "stack": 2042.701875,
+            "faq": 1039.53
+          }
+        },
+        "726": {
+          "documentHeight": 42150,
+          "heights": {
+            "themes": 1018.451875,
+            "lyrics": 1979.389375,
+            "sources": 4806.18625,
+            "hifi": 1548.74875,
+            "dsp": 3360.7175,
+            "together": 1521.99875,
+            "local": 1682.264375,
+            "sync": 2387.358125,
+            "persona": 1820.951875,
+            "tablet": 1149.326875,
+            "desktop": 4874.49875,
+            "details": 2380.49875,
+            "stack": 2042.701875,
+            "faq": 1008.93625
+          }
+        },
+        "727": {
+          "documentHeight": 41747,
+          "heights": {
+            "themes": 1018.451875,
+            "lyrics": 1979.483125,
+            "sources": 4807.045625,
+            "hifi": 1548.8425,
+            "dsp": 3360.81125,
+            "together": 1522.0925,
+            "local": 1682.264375,
+            "sync": 2388.06125,
+            "persona": 1821.045625,
+            "tablet": 1149.889375,
+            "desktop": 4875.795625,
+            "details": 2380.93625,
+            "stack": 1635.12375,
+            "faq": 1008.93625
+          }
+        },
+        "760": {
+          "documentHeight": 41481,
+          "heights": {
+            "themes": 1020.576875,
+            "lyrics": 1983.31125,
+            "sources": 4743.795625,
+            "hifi": 1526.905,
+            "dsp": 3364.639375,
+            "together": 1500.545625,
+            "local": 1607.12375,
+            "sync": 2411.56125,
+            "persona": 1824.87375,
+            "tablet": 1169.514375,
+            "desktop": 4838.81125,
+            "details": 2310.295625,
+            "stack": 1636.18625,
+            "faq": 979.405
+          }
+        },
+        "761": {
+          "documentHeight": 41881,
+          "heights": {
+            "themes": 1020.670625,
+            "lyrics": 1983.4675,
+            "sources": 4719.155,
+            "hifi": 1527.014375,
+            "dsp": 3831.045625,
+            "together": 1500.701875,
+            "local": 1607.170625,
+            "sync": 2412.326875,
+            "persona": 1800.53,
+            "tablet": 1170.12375,
+            "desktop": 4840.12375,
+            "details": 2288.655,
+            "stack": 1636.233125,
+            "faq": 979.451875
+          }
+        },
+        "900": {
+          "documentHeight": 41137,
+          "heights": {
+            "themes": 1006.24875,
+            "lyrics": 1877.155,
+            "sources": 4542.3425,
+            "hifi": 1417.326875,
+            "dsp": 3690.764375,
+            "together": 1472.701875,
+            "local": 1515.74875,
+            "sync": 2517.9675,
+            "persona": 1774.28,
+            "tablet": 1231.87375,
+            "desktop": 4837.264375,
+            "details": 2329.858125,
+            "stack": 1543.451875,
+            "faq": 956.045625
+          }
+        },
+        "901": {
+          "documentHeight": 41133,
+          "heights": {
+            "themes": 997.201875,
+            "lyrics": 1877.295625,
+            "sources": 4543.06125,
+            "hifi": 1417.43625,
+            "dsp": 3690.905,
+            "together": 1472.8425,
+            "local": 1515.795625,
+            "sync": 2518.701875,
+            "persona": 1774.420625,
+            "tablet": 1232.483125,
+            "desktop": 4838.7175,
+            "details": 2330.326875,
+            "stack": 1543.49875,
+            "faq": 956.0925
+          }
+        },
+        "973": {
+          "documentHeight": 40921,
+          "heights": {
+            "themes": 1004.608125,
+            "lyrics": 1889.06125,
+            "sources": 4480.701875,
+            "hifi": 1426.326875,
+            "dsp": 3681.87375,
+            "together": 1433.858125,
+            "local": 1408.920625,
+            "sync": 2523.545625,
+            "persona": 1761.68625,
+            "tablet": 1252.18625,
+            "desktop": 4785.014375,
+            "details": 2330.81125,
+            "stack": 1547.201875,
+            "faq": 959.795625
+          }
+        },
+        "974": {
+          "documentHeight": 40746,
+          "heights": {
+            "themes": 1004.701875,
+            "lyrics": 1889.24875,
+            "sources": 4481.795625,
+            "hifi": 1426.4675,
+            "dsp": 3682.108125,
+            "together": 1434.045625,
+            "local": 1408.9675,
+            "sync": 2524.3425,
+            "persona": 1761.87375,
+            "tablet": 1252.81125,
+            "desktop": 4786.576875,
+            "details": 2331.28,
+            "stack": 1365.18625,
+            "faq": 959.8425
+          }
+        },
+        "980": {
+          "documentHeight": 40784,
+          "heights": {
+            "themes": 1005.326875,
+            "lyrics": 1890.201875,
+            "sources": 4487.7175,
+            "hifi": 1427.18625,
+            "dsp": 3683.37375,
+            "together": 1434.99875,
+            "local": 1409.28,
+            "sync": 2528.8425,
+            "persona": 1762.826875,
+            "tablet": 1256.483125,
+            "desktop": 4795.53,
+            "details": 2334.108125,
+            "stack": 1365.49875,
+            "faq": 960.155
+          }
+        },
+        "981": {
+          "documentHeight": 38484,
+          "heights": {
+            "themes": 1005.420625,
+            "lyrics": 1497.3425,
+            "sources": 4893.076875,
+            "hifi": 1335.233125,
+            "dsp": 3335.795625,
+            "together": 1051.43625,
+            "local": 1339.295625,
+            "sync": 2048.858125,
+            "persona": 1169.62375,
+            "tablet": 1257.0925,
+            "desktop": 4799.576875,
+            "details": 2334.576875,
+            "stack": 1365.545625,
+            "faq": 960.201875
+          }
+        },
+        "1000": {
+          "documentHeight": 38259,
+          "heights": {
+            "themes": 978.5925,
+            "lyrics": 1499.701875,
+            "sources": 4912.264375,
+            "hifi": 1337.5925,
+            "dsp": 3267.74875,
+            "together": 1053.795625,
+            "local": 1340.28,
+            "sync": 2052.5925,
+            "persona": 1171.983125,
+            "tablet": 1268.764375,
+            "desktop": 4731.701875,
+            "details": 2343.5925,
+            "stack": 1366.53,
+            "faq": 961.18625
+          }
+        },
+        "1040": {
+          "documentHeight": 37797,
+          "heights": {
+            "themes": 982.7175,
+            "lyrics": 1428.701875,
+            "sources": 4879.045625,
+            "hifi": 1342.53,
+            "dsp": 3179.3425,
+            "together": 1058.733125,
+            "local": 1315.53,
+            "sync": 2039.233125,
+            "persona": 1127.920625,
+            "tablet": 1294.68625,
+            "desktop": 4756.5925,
+            "details": 2335.7175,
+            "stack": 1393.201875,
+            "faq": 963.24875
+          }
+        },
+        "1080": {
+          "documentHeight": 37497,
+          "heights": {
+            "themes": 986.8425,
+            "lyrics": 1342.076875,
+            "sources": 4851.2175,
+            "hifi": 1347.4675,
+            "dsp": 3162.358125,
+            "together": 1012.920625,
+            "local": 1265.795625,
+            "sync": 2024.108125,
+            "persona": 1108.358125,
+            "tablet": 1320.608125,
+            "desktop": 4820.576875,
+            "details": 2327.87375,
+            "stack": 1397.326875,
+            "faq": 965.31125
+          }
+        },
+        "1081": {
+          "documentHeight": 36391,
+          "heights": {
+            "themes": 986.905,
+            "lyrics": 1342.233125,
+            "sources": 4852.108125,
+            "hifi": 1112.56125,
+            "dsp": 2960.951875,
+            "together": 1013.014375,
+            "local": 1265.826875,
+            "sync": 2024.326875,
+            "persona": 1108.451875,
+            "tablet": 1321.233125,
+            "desktop": 4147.0925,
+            "details": 2328.326875,
+            "stack": 1397.389375,
+            "faq": 965.3425
+          }
+        },
+        "1180": {
+          "documentHeight": 35652,
+          "heights": {
+            "themes": 997.12375,
+            "lyrics": 1307.4675,
+            "sources": 4729.920625,
+            "hifi": 1108.701875,
+            "dsp": 2844.826875,
+            "together": 988.155,
+            "local": 1184.858125,
+            "sync": 1971.24875,
+            "persona": 1086.3425,
+            "tablet": 1389.155,
+            "desktop": 4237.639375,
+            "details": 2351.24875,
+            "stack": 1393.12375,
+            "faq": 988.264375
+          }
+        },
+        "1181": {
+          "documentHeight": 34263,
+          "heights": {
+            "themes": 997.24875,
+            "lyrics": 1307.68625,
+            "sources": 4591.014375,
+            "hifi": 1108.858125,
+            "dsp": 2843.483125,
+            "together": 988.31125,
+            "local": 1184.920625,
+            "sync": 1866.68625,
+            "persona": 1086.49875,
+            "tablet": 973.99875,
+            "desktop": 4238.295625,
+            "details": 1619.014375,
+            "stack": 1393.24875,
+            "faq": 988.701875
+          }
+        },
+        "1200": {
+          "documentHeight": 34211,
+          "heights": {
+            "themes": 999.18625,
+            "lyrics": 1311.12375,
+            "sources": 4502.170625,
+            "hifi": 1111.170625,
+            "dsp": 2820.78,
+            "together": 990.62375,
+            "local": 1161.201875,
+            "sync": 1871.49875,
+            "persona": 1088.81125,
+            "tablet": 987.483125,
+            "desktop": 4249.43625,
+            "details": 1619.983125,
+            "stack": 1380.701875,
+            "faq": 1028.68625
+          }
+        },
+        "1201": {
+          "documentHeight": 34262,
+          "heights": {
+            "themes": 1072.43625,
+            "lyrics": 1311.37375,
+            "sources": 4503.155,
+            "hifi": 1111.326875,
+            "dsp": 2821.12375,
+            "together": 990.78,
+            "local": 1161.264375,
+            "sync": 1871.81125,
+            "persona": 1088.9675,
+            "tablet": 988.201875,
+            "desktop": 4249.9675,
+            "details": 1620.045625,
+            "stack": 1380.826875,
+            "faq": 1029.155
+          }
+        },
+        "1209": {
+          "documentHeight": 34190,
+          "heights": {
+            "themes": 1073.24875,
+            "lyrics": 1259.68625,
+            "sources": 4509.405,
+            "hifi": 1112.295625,
+            "dsp": 2797.87375,
+            "together": 991.74875,
+            "local": 1161.670625,
+            "sync": 1873.8425,
+            "persona": 1089.93625,
+            "tablet": 993.889375,
+            "desktop": 4253.12375,
+            "details": 1620.451875,
+            "stack": 1381.639375,
+            "faq": 1032.201875
+          }
+        },
+        "1210": {
+          "documentHeight": 34118,
+          "heights": {
+            "themes": 1073.3425,
+            "lyrics": 1259.858125,
+            "sources": 4510.076875,
+            "hifi": 1112.405,
+            "dsp": 2798.12375,
+            "together": 991.858125,
+            "local": 1161.7175,
+            "sync": 1874.06125,
+            "persona": 1090.045625,
+            "tablet": 994.5925,
+            "desktop": 4253.49875,
+            "details": 1620.49875,
+            "stack": 1305.18625,
+            "faq": 1032.655
+          }
+        },
+        "1280": {
+          "documentHeight": 34695,
+          "heights": {
+            "themes": 1080.56125,
+            "lyrics": 1272.7175,
+            "sources": 4566.014375,
+            "hifi": 1095.701875,
+            "dsp": 2816.9675,
+            "together": 1066.4675,
+            "local": 1231.264375,
+            "sync": 1871.28,
+            "persona": 1098.7175,
+            "tablet": 1006.826875,
+            "desktop": 4281.5925,
+            "details": 1690.045625,
+            "stack": 1312.405,
+            "faq": 1061.045625
+          }
+        },
+        "1440": {
+          "documentHeight": 35463,
+          "heights": {
+            "themes": 1098.3425,
+            "lyrics": 1416.62375,
+            "sources": 4642.920625,
+            "hifi": 1212.233125,
+            "dsp": 2847.889375,
+            "together": 1088.0925,
+            "local": 1249.045625,
+            "sync": 1895.7175,
+            "persona": 1116.8425,
+            "tablet": 1093.03,
+            "desktop": 4319.576875,
+            "details": 1707.826875,
+            "stack": 1330.18625,
+            "faq": 1075.920625
+          }
+        },
+        "1920": {
+          "documentHeight": 35492,
+          "heights": {
+            "themes": 1098.3425,
+            "lyrics": 1416.62375,
+            "sources": 4642.920625,
+            "hifi": 1212.233125,
+            "dsp": 2847.889375,
+            "together": 1088.0925,
+            "local": 1249.045625,
+            "sync": 1895.7175,
+            "persona": 1116.8425,
+            "tablet": 1093.03,
+            "desktop": 4319.576875,
+            "details": 1707.826875,
+            "stack": 1330.18625,
+            "faq": 1075.920625
+          }
+        }
+      },
+      "validation": {
+        "360": {
+          "documentHeight": 58168,
+          "heights": {
+            "themes": 1839.81125,
+            "lyrics": 2538.576875,
+            "sources": 7323.655,
+            "hifi": 2404.24875,
+            "dsp": 4490.733125,
+            "together": 1802.139375,
+            "local": 3098.858125,
+            "sync": 3030.4675,
+            "persona": 1958.5925,
+            "tablet": 1405.68625,
+            "desktop": 6141.9675,
+            "details": 3753.014375,
+            "stack": 3754.7175,
+            "faq": 1567.108125
+          }
+        },
+        "800": {
+          "documentHeight": 41705,
+          "heights": {
+            "themes": 995.905,
+            "lyrics": 1989.858125,
+            "sources": 4724.12375,
+            "hifi": 1506.4675,
+            "dsp": 3745.78,
+            "together": 1507.0925,
+            "local": 1537.389375,
+            "sync": 2441.9675,
+            "persona": 1806.920625,
+            "tablet": 1194.076875,
+            "desktop": 4844.31125,
+            "details": 2307.139375,
+            "stack": 1609.28,
+            "faq": 981.4675
+          }
+        },
+        "1024": {
+          "documentHeight": 37987,
+          "heights": {
+            "themes": 981.06125,
+            "lyrics": 1450.9675,
+            "sources": 4862.389375,
+            "hifi": 1340.545625,
+            "dsp": 3198.8425,
+            "together": 1056.74875,
+            "local": 1314.701875,
+            "sync": 2058.733125,
+            "persona": 1125.93625,
+            "tablet": 1284.326875,
+            "desktop": 4750.889375,
+            "details": 2354.9675,
+            "stack": 1420.514375,
+            "faq": 962.420625
+          }
+        }
+      }
+    }
+  },
+  "validation": {
+    "widths": [
+      360,
+      800,
+      1024
+    ],
+    "maxSectionRelativeError": 0.028704834839596263,
+    "maxPageRelativeError": 0.0024438366615311684,
+    "samples": [
+      {
+        "language": "zh",
+        "width": 360,
+        "documentHeight": 50628,
+        "estimatedDocumentHeight": 50751.7265625,
+        "pageRelativeError": 0.0024438366615311684,
+        "sections": [
+          {
+            "id": "themes",
+            "actual": 1787.389375,
+            "estimate": 1787.389375,
+            "relativeError": 0
+          },
+          {
+            "id": "lyrics",
+            "actual": 2108.045625,
+            "estimate": 2133.326875,
+            "relativeError": 0.011992743278504704
+          },
+          {
+            "id": "sources",
+            "actual": 6066.451875,
+            "estimate": 6115.31125,
+            "relativeError": 0.008054028286509732
+          },
+          {
+            "id": "hifi",
+            "actual": 1801.233125,
+            "estimate": 1793.18625,
+            "relativeError": 0.004467425614327407
+          },
+          {
+            "id": "dsp",
+            "actual": 3820.03,
+            "estimate": 3835.03,
+            "relativeError": 0.003926670732952359
+          },
+          {
+            "id": "together",
+            "actual": 1592.295625,
+            "estimate": 1594.0065625,
+            "relativeError": 0.0010745099547704905
+          },
+          {
+            "id": "local",
+            "actual": 2481.78,
+            "estimate": 2507.43625,
+            "relativeError": 0.01033784219390921
+          },
+          {
+            "id": "sync",
+            "actual": 2678.983125,
+            "estimate": 2678.9909375,
+            "relativeError": 0.0000029162184438918404
+          },
+          {
+            "id": "persona",
+            "actual": 1769.2175,
+            "estimate": 1781.4675,
+            "relativeError": 0.00692396497321556
+          },
+          {
+            "id": "tablet",
+            "actual": 1244.264375,
+            "estimate": 1232.014375,
+            "relativeError": 0.009845174583576742
+          },
+          {
+            "id": "desktop",
+            "actual": 5110.8425,
+            "estimate": 5111.7175,
+            "relativeError": 0.000171204649722624
+          },
+          {
+            "id": "details",
+            "actual": 3286.0925,
+            "estimate": 3286.076875,
+            "relativeError": 0.000004754887453715925
+          },
+          {
+            "id": "stack",
+            "actual": 3697.12375,
+            "estimate": 3711.5221875,
+            "relativeError": 0.0038944970397596238
+          },
+          {
+            "id": "faq",
+            "actual": 1223.0925,
+            "estimate": 1223.0925,
+            "relativeError": 0
+          }
+        ]
+      },
+      {
+        "language": "zh",
+        "width": 800,
+        "documentHeight": 38141,
+        "estimatedDocumentHeight": 38226.977293165466,
+        "pageRelativeError": 0.0022541960925373397,
+        "sections": [
+          {
+            "id": "themes",
+            "actual": 967.108125,
+            "estimate": 967.110148381295,
+            "relativeError": 0.000002092197596804886
+          },
+          {
+            "id": "lyrics",
+            "actual": 1753.68625,
+            "estimate": 1771.7992221223021,
+            "relativeError": 0.010328513508218562
+          },
+          {
+            "id": "sources",
+            "actual": 4228.108125,
+            "estimate": 4228.71581384892,
+            "relativeError": 0.0001437259480966061
+          },
+          {
+            "id": "hifi",
+            "actual": 1321.99875,
+            "estimate": 1321.9930170863308,
+            "relativeError": 0.0000043365499923014954
+          },
+          {
+            "id": "dsp",
+            "actual": 3305.405,
+            "estimate": 3315.8668929856117,
+            "relativeError": 0.003165086573539849
+          },
+          {
+            "id": "together",
+            "actual": 1376.795625,
+            "estimate": 1376.7880935251799,
+            "relativeError": 0.000005470292528056285
+          },
+          {
+            "id": "local",
+            "actual": 1293.4675,
+            "estimate": 1312.6204901079136,
+            "relativeError": 0.014807476885127487
+          },
+          {
+            "id": "sync",
+            "actual": 2235.795625,
+            "estimate": 2242.7359352517988,
+            "relativeError": 0.00310417918981238
+          },
+          {
+            "id": "persona",
+            "actual": 1704.62375,
+            "estimate": 1704.6162185251799,
+            "relativeError": 0.0000044182622822767094
+          },
+          {
+            "id": "tablet",
+            "actual": 1072.655,
+            "estimate": 1090.281910971223,
+            "relativeError": 0.016432973296374855
+          },
+          {
+            "id": "desktop",
+            "actual": 4369.545625,
+            "estimate": 4395.7640377697835,
+            "relativeError": 0.006000260672363103
+          },
+          {
+            "id": "details",
+            "actual": 2139.576875,
+            "estimate": 2126.449739208633,
+            "relativeError": 0.006135388704538593
+          },
+          {
+            "id": "stack",
+            "actual": 1538.28,
+            "estimate": 1538.2810116906473,
+            "relativeError": 6.576765266232759e-7
+          },
+          {
+            "id": "faq",
+            "actual": 950.87375,
+            "estimate": 950.8747616906475,
+            "relativeError": 0.0000010639589614160027
+          }
+        ]
+      },
+      {
+        "language": "zh",
+        "width": 1024,
+        "documentHeight": 34179,
+        "estimatedDocumentHeight": 34152.575,
+        "pageRelativeError": 0.0007731355510693687,
+        "sections": [
+          {
+            "id": "themes",
+            "actual": 981.06125,
+            "estimate": 981.0675,
+            "relativeError": 0.000006370652189170388
+          },
+          {
+            "id": "lyrics",
+            "actual": 1141.045625,
+            "estimate": 1151.12375,
+            "relativeError": 0.008832359354605124
+          },
+          {
+            "id": "sources",
+            "actual": 4260.733125,
+            "estimate": 4254.28625,
+            "relativeError": 0.001513090543543404
+          },
+          {
+            "id": "hifi",
+            "actual": 1241.483125,
+            "estimate": 1247.93,
+            "relativeError": 0.005192881699459339
+          },
+          {
+            "id": "dsp",
+            "actual": 2714.201875,
+            "estimate": 2697.558125,
+            "relativeError": 0.0061320973039266586
+          },
+          {
+            "id": "together",
+            "actual": 914.733125,
+            "estimate": 914.7425,
+            "relativeError": 0.000010248890899165003
+          },
+          {
+            "id": "local",
+            "actual": 1021.108125,
+            "estimate": 1012.53,
+            "relativeError": 0.008400799866321699
+          },
+          {
+            "id": "sync",
+            "actual": 1771.670625,
+            "estimate": 1756.464375,
+            "relativeError": 0.008583000578902726
+          },
+          {
+            "id": "persona",
+            "actual": 1038.295625,
+            "estimate": 1042.2425,
+            "relativeError": 0.003801301772797214
+          },
+          {
+            "id": "tablet",
+            "actual": 1211.03,
+            "estimate": 1211.0206249999999,
+            "relativeError": 0.000007741344145141698
+          },
+          {
+            "id": "desktop",
+            "actual": 4484.18625,
+            "estimate": 4484.164374999999,
+            "relativeError": 0.000004878254109173944
+          },
+          {
+            "id": "details",
+            "actual": 2192.108125,
+            "estimate": 2192.0956250000004,
+            "relativeError": 0.000005702273467837313
+          },
+          {
+            "id": "stack",
+            "actual": 1309.826875,
+            "estimate": 1309.83,
+            "relativeError": 0.0000023858114836394124
+          },
+          {
+            "id": "faq",
+            "actual": 962.420625,
+            "estimate": 962.4237499999999,
+            "relativeError": 0.0000032470210205174325
+          }
+        ]
+      },
+      {
+        "language": "en",
+        "width": 360,
+        "documentHeight": 58168,
+        "estimatedDocumentHeight": 58112.8515625,
+        "pageRelativeError": 0.0009480889406546554,
+        "sections": [
+          {
+            "id": "themes",
+            "actual": 1839.81125,
+            "estimate": 1849.5846875,
+            "relativeError": 0.005312195748341032
+          },
+          {
+            "id": "lyrics",
+            "actual": 2538.576875,
+            "estimate": 2520.4284375,
+            "relativeError": 0.007149059647839106
+          },
+          {
+            "id": "sources",
+            "actual": 7323.655,
+            "estimate": 7328.795625,
+            "relativeError": 0.0007019206939704287
+          },
+          {
+            "id": "hifi",
+            "actual": 2404.24875,
+            "estimate": 2349.6159375,
+            "relativeError": 0.022723444277552393
+          },
+          {
+            "id": "dsp",
+            "actual": 4490.733125,
+            "estimate": 4467.670625,
+            "relativeError": 0.00513557571961037
+          },
+          {
+            "id": "together",
+            "actual": 1802.139375,
+            "estimate": 1822.4596875,
+            "relativeError": 0.011275660907192597
+          },
+          {
+            "id": "local",
+            "actual": 3098.858125,
+            "estimate": 3083.6315625,
+            "relativeError": 0.00491360426511943
+          },
+          {
+            "id": "sync",
+            "actual": 3030.4675,
+            "estimate": 3030.4753125,
+            "relativeError": 0.0000025779850798597904
+          },
+          {
+            "id": "persona",
+            "actual": 1958.5925,
+            "estimate": 1958.5925,
+            "relativeError": 0
+          },
+          {
+            "id": "tablet",
+            "actual": 1405.68625,
+            "estimate": 1405.68625,
+            "relativeError": 0
+          },
+          {
+            "id": "desktop",
+            "actual": 6141.9675,
+            "estimate": 6120.31125,
+            "relativeError": 0.0035259466937915254
+          },
+          {
+            "id": "details",
+            "actual": 3753.014375,
+            "estimate": 3780.0534375,
+            "relativeError": 0.007204625348657238
+          },
+          {
+            "id": "stack",
+            "actual": 3754.7175,
+            "estimate": 3754.7175,
+            "relativeError": 0
+          },
+          {
+            "id": "faq",
+            "actual": 1567.108125,
+            "estimate": 1582.405,
+            "relativeError": 0.009761212232882783
+          }
+        ]
+      },
+      {
+        "language": "en",
+        "width": 800,
+        "documentHeight": 41705,
+        "estimatedDocumentHeight": 41660.52383093525,
+        "pageRelativeError": 0.001066446926381694,
+        "sections": [
+          {
+            "id": "themes",
+            "actual": 995.905,
+            "estimate": 1016.6241996402878,
+            "relativeError": 0.020804393632211704
+          },
+          {
+            "id": "lyrics",
+            "actual": 1989.858125,
+            "estimate": 1953.6388129496402,
+            "relativeError": 0.018201957011563227
+          },
+          {
+            "id": "sources",
+            "actual": 4724.12375,
+            "estimate": 4669.5457374100715,
+            "relativeError": 0.011553044644507508
+          },
+          {
+            "id": "hifi",
+            "actual": 1506.4675,
+            "estimate": 1496.238745503597,
+            "relativeError": 0.006789893905047983
+          },
+          {
+            "id": "dsp",
+            "actual": 3745.78,
+            "estimate": 3791.6861375899284,
+            "relativeError": 0.01225542813243923
+          },
+          {
+            "id": "together",
+            "actual": 1507.0925,
+            "estimate": 1492.8457598920863,
+            "relativeError": 0.00945312919274274
+          },
+          {
+            "id": "local",
+            "actual": 1537.389375,
+            "estimate": 1581.519883093525,
+            "relativeError": 0.028704834839596263
+          },
+          {
+            "id": "sync",
+            "actual": 2441.9675,
+            "estimate": 2441.9670503597126,
+            "relativeError": 1.841303324348988e-7
+          },
+          {
+            "id": "persona",
+            "actual": 1806.920625,
+            "estimate": 1793.1648920863308,
+            "relativeError": 0.007612804194799169
+          },
+          {
+            "id": "tablet",
+            "actual": 1194.076875,
+            "estimate": 1187.4492895683452,
+            "relativeError": 0.005550384209270261
+          },
+          {
+            "id": "desktop",
+            "actual": 4844.31125,
+            "estimate": 4839.321479316546,
+            "relativeError": 0.0010300268554076849
+          },
+          {
+            "id": "details",
+            "actual": 2307.139375,
+            "estimate": 2300.2155890287772,
+            "relativeError": 0.0030010263126053964
+          },
+          {
+            "id": "stack",
+            "actual": 1609.28,
+            "estimate": 1610.2009757194244,
+            "relativeError": 0.0005722905395110887
+          },
+          {
+            "id": "faq",
+            "actual": 981.4675,
+            "estimate": 972.8846537769784,
+            "relativeError": 0.008744911291531848
+          }
+        ]
+      },
+      {
+        "language": "en",
+        "width": 1024,
+        "documentHeight": 37987,
+        "estimatedDocumentHeight": 37996.80625,
+        "pageRelativeError": 0.0002581475241530111,
+        "sections": [
+          {
+            "id": "themes",
+            "actual": 981.06125,
+            "estimate": 981.0675,
+            "relativeError": 0.000006370652189170388
+          },
+          {
+            "id": "lyrics",
+            "actual": 1450.9675,
+            "estimate": 1457.101875,
+            "relativeError": 0.004227782496851302
+          },
+          {
+            "id": "sources",
+            "actual": 4862.389375,
+            "estimate": 4892.333125,
+            "relativeError": 0.006158237790242861
+          },
+          {
+            "id": "hifi",
+            "actual": 1340.545625,
+            "estimate": 1340.555,
+            "relativeError": 0.000006993421055766714
+          },
+          {
+            "id": "dsp",
+            "actual": 3198.8425,
+            "estimate": 3214.7050000000004,
+            "relativeError": 0.004958824949962426
+          },
+          {
+            "id": "together",
+            "actual": 1056.74875,
+            "estimate": 1056.758125,
+            "relativeError": 0.000008871550593356225
+          },
+          {
+            "id": "local",
+            "actual": 1314.701875,
+            "estimate": 1325.43,
+            "relativeError": 0.00816011995114869
+          },
+          {
+            "id": "sync",
+            "actual": 2058.733125,
+            "estimate": 2044.576875,
+            "relativeError": 0.006876194795768017
+          },
+          {
+            "id": "persona",
+            "actual": 1125.93625,
+            "estimate": 1145.545625,
+            "relativeError": 0.017416061522133246
+          },
+          {
+            "id": "tablet",
+            "actual": 1284.326875,
+            "estimate": 1284.3174999999999,
+            "relativeError": 0.000007299543583942327
+          },
+          {
+            "id": "desktop",
+            "actual": 4750.889375,
+            "estimate": 4746.63625,
+            "relativeError": 0.0008952271173437252
+          },
+          {
+            "id": "details",
+            "actual": 2354.9675,
+            "estimate": 2338.8675000000003,
+            "relativeError": 0.006836612394863159
+          },
+          {
+            "id": "stack",
+            "actual": 1420.514375,
+            "estimate": 1382.533125,
+            "relativeError": 0.02673767380917919
+          },
+          {
+            "id": "faq",
+            "actual": 962.420625,
+            "estimate": 962.4237499999999,
+            "relativeError": 0.0000032470210205174325
+          }
+        ]
+      }
+    ]
+  },
+  "version": "sl-87c738087502"
+}

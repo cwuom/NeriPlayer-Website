@@ -51,10 +51,12 @@ async function visit(run, fixture = false) {
 test('parallax measurement batches translate resets before geometry reads without changing the measured boxes', async () => {
   await visit(async page => {
     const result = await page.evaluate(async () => {
+      const targets = [...document.querySelectorAll('.sheet__num--xl, .sec-stats dd')];
+      targets.forEach(element => NP.sections?.prepare(element));
+      await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
       await document.fonts.ready;
       // 页面现有过渡结束后再比较不同任务中的绝对坐标
       await Promise.all(document.getAnimations().filter(animation => animation instanceof CSSTransition).map(animation => animation.finished.catch(() => {})));
-      const targets = [...document.querySelectorAll('.sheet__num--xl, .sec-stats dd')];
       const rect = element => {
         const box = element.getBoundingClientRect();
         return { x: box.x, y: box.y, width: box.width, height: box.height };
@@ -103,7 +105,10 @@ test('parallax measurement batches translate resets before geometry reads withou
       try {
         NP.measure(true);
         // 保留探针直到合并后的视差测量实际完成，再检查原有的写读顺序与几何
-        await complete;
+        let timer;
+        try {
+          await Promise.race([complete, new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('parallax measurement did not reach every prepared target')), 3000); })]);
+        } finally { clearTimeout(timer); }
       }
       finally {
         Object.defineProperty(HTMLElement.prototype, 'style', style);

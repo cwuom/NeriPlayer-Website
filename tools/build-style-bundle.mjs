@@ -11,6 +11,7 @@ const sourceFiles = [
   'app-preview.css', 'app-settings.css', 'app-song-edit.css', 'app-library.css',
   'app-home.css', 'app-motion.css', 'app-header.css', 'app-theme-transition.css',
   'dsp.css', 'app-glass.css', 'desktop.css', 'motion.css',
+  'section-layout.css', 'section-rendering.css',
 ];
 
 export async function buildStyleBundle() {

@@ -9,6 +9,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
+import { applySectionRendering } from './build-section-rendering.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = join(ROOT, 'index.html');
@@ -182,7 +183,7 @@ if (cmd === 'extract') {
     if (lang) { lang.setAttribute('href', '../'); lang.setAttribute('hreflang', 'zh-CN'); lang.setAttribute('lang', 'zh-CN'); lang.setAttribute('aria-label', '中文版'); lang.textContent = '中文'; }
     return m;
   }, { fn: walk.toString(), dict, swap: await page.evaluate(() => [...document.querySelectorAll('img[src*="-zh."]')].map((i) => i.getAttribute('src'))).then((l) => l.filter((s) => enShots(s.replace('-zh.', '-en.')))) });
-  const html = '<!doctype html>\n' + (await page.evaluate(() => document.documentElement.outerHTML)) + '\n';
+  const html = applySectionRendering('<!doctype html>\n' + (await page.evaluate(() => document.documentElement.outerHTML)) + '\n', 'en');
   mkdirSync(dirname(OUT), { recursive: true });
   writeFileSync(OUT, html);
   const uniq = [...new Set(miss)];

@@ -53,6 +53,7 @@
   }
   var fontSections = new WeakMap();
   function prepareSectionFonts(section) {
+    if (NP.sections) NP.sections.prepare(section);
     if (fontSections.has(section)) return fontSections.get(section);
     var pending = Promise.all([stylesLoaded, loadFonts(fontGroups[0])]).then(function (ready) {
       if (!ready[1]) { fontSections.delete(section); return false; }
@@ -78,6 +79,7 @@
   }
   function fontsFor(target) {
     if (!target || target.id === 'top') return Promise.resolve();
+    if (NP.sections) NP.sections.prepare(target);
     var section = target.closest('.station,.footer');
     var pending = section ? [prepareSectionFonts(section)] : [loadFonts(fontGroups[0])];
     fontGroups.slice(1).forEach(function (group) {
@@ -87,6 +89,7 @@
   }
   var previewSelector = '.device:not(.is-shot),[data-app-preview],#deskStage';
   function prepareFor(target) {
+    if (NP.sections && target) NP.sections.prepare(target);
     if (target && (target.matches(previewSelector) || target.querySelector(previewSelector) || target.closest(previewSelector))) return NP.preparePreviews();
     return Promise.resolve();
   }
@@ -125,6 +128,7 @@
   }
   function navigateTo(id, instant) {
     var target = document.getElementById(id);
+    if (NP.sections && target) NP.sections.prepare(target);
     var y = targetY(id);
     if (y === null) return false;
     var intent = anchorIntent = { id: id, instant: !!instant };
@@ -283,6 +287,15 @@
 
   /* ---------- 启动 ---------- */
   function relayout() { nav.measure(); alignAnchor(); }
+  var sectionLayoutQueued = false;
+  function sectionPrepared() {
+    if (sectionLayoutQueued) return;
+    sectionLayoutQueued = true;
+    requestAnimationFrame(function () { setTimeout(function () {
+      sectionLayoutQueued = false;
+      relayout();
+    }, 0); });
+  }
 
   /* 还没加载完的图片先透明，解码后淡入，不会“啪”一下冒出来 */
   var imageObserver;
@@ -346,6 +359,7 @@
   }
 
   function finishContent() {
+    if (NP.sections) { NP.sections.onPrepare(sectionPrepared); NP.sections.init(); }
     NP.motion.init();
     NP.github.init();
     NP.onResize(relayout);

@@ -36,7 +36,7 @@ for (const language of ['', 'en/']) {
     const page = new URL(language + 'index.html', root);
     const html = await readFile(page, 'utf8');
     const references = [...html.matchAll(/(?:src|data-np-module)="((?:\.\.\/)?assets\/js\/[^"#]+)"/g)];
-    assert.equal(references.length, 26);
+    assert.equal(references.length, 27);
     for (const [, path] of references) {
       const url = new URL(path, page);
       const version = url.searchParams.get('v');

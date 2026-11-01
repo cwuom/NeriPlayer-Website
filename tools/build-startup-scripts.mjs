@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const startupScriptNames = ['core', 'motion', 'github', 'demos', 'main'];
+export const startupScriptNames = ['core', 'section-rendering', 'motion', 'github', 'demos', 'main'];
 export const esbuildVersion = '0.28.2';
 const root = fileURLToPath(new URL('../', import.meta.url));
 
