@@ -230,11 +230,12 @@ export function extractCriticalCss(sources, { fallbackCss = '', characters = new
 }
 
 export async function buildCriticalCss() {
-  const [sources, fallbackCss, pages, github] = await Promise.all([
+  const [sources, fallbackCss, pages, github, sections] = await Promise.all([
     Promise.all(sourceNames.map(name => readFile(new URL(`assets/css/${name}.css`, root), 'utf8'))),
     readFile(new URL('assets/css/desktop-fonts.css', root), 'utf8'),
     Promise.all(['index.html', 'en/index.html'].map(path => readFile(new URL(path, root), 'utf8'))),
     readFile(new URL('assets/js/github.js', root), 'utf8'),
+    readFile(new URL('assets/css/section-rendering.css', root), 'utf8'),
   ]);
   // 首屏与完整字体各自收集字集，避免正文加载改变已经显示的首屏字形
   const characters = new Set();
@@ -252,7 +253,7 @@ export async function buildCriticalCss() {
   const cta = /var CTA = \{[\s\S]*?(?=\n  NP\.github =)/.exec(github)?.[0];
   if (!cta) throw new Error('Dynamic first-screen CTA labels not found');
   for (const character of cta) if (character.codePointAt(0) >= 0x2e80) characters.add(character.codePointAt(0));
-  return extractCriticalCss(sources, { fallbackCss, characters });
+  return extractCriticalCss(sources, { fallbackCss, characters }).trimEnd() + minifyCss(sections) + '\n';
 }
 
 export function syncCriticalFontPreloads(html, css) {

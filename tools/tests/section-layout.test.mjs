@@ -27,6 +27,8 @@ for (const language of ['zh', 'en']) test(language + ' inline placeholders are r
   const output = applySectionLayout(source, language, model);
   assert.equal(applySectionLayout(output, language, model), output);
   assert.match(output, new RegExp('data-section-rendering="' + model.version + '"'));
+  assert.ok(output.match(/<html\b[^>]*>/)[0].includes('data-section-widths="' + model.widths.join(',') + '"'));
+  assert.equal((output.match(/\sdata-section-widths=/g) || []).length, 1);
   assert.equal((output.match(/\sdata-render-size=/g) || []).length, 14);
   assert.equal(normalizeSectionBody(output), normalizeSectionBody(source));
   for (const id of ['download', 'play']) {
@@ -86,8 +88,18 @@ test('refreshing an existing model marker preserves the position and quoting of 
   for (const quote of ['"', "'"]) {
     const source = page('zh').replace(/<html\b[^>]*>/, '<html lang="zh-CN" data-section-rendering=' + quote + 'sl-old' + quote + ' class="js" data-hero-serif="zh">');
     const output = applySectionLayout(source, 'zh', model);
-    assert.equal(output.match(/<html\b[^>]*>/)[0], '<html lang="zh-CN" data-section-rendering=' + quote + model.version + quote + ' class="js" data-hero-serif="zh">');
+    assert.equal(output.match(/<html\b[^>]*>/)[0], '<html lang="zh-CN" data-section-rendering=' + quote + model.version + quote + ' class="js" data-hero-serif="zh" data-section-widths="' + model.widths.join(',') + '">');
     assert.equal(applySectionLayout(output, 'zh', model), output);
+  }
+});
+
+test('existing root width metadata updates in place without changing other attributes or quotes', () => {
+  for (const quote of ['"', "'"]) {
+    const source = page('zh').replace(/<html\b[^>]*>/, '<html lang="zh-CN" data-section-widths=' + quote + '320,390' + quote + ' class="js" data-section-rendering="sl-old" data-hero-serif="zh">');
+    const output = applySectionLayout(source, 'zh', model);
+    assert.equal(output.match(/<html\b[^>]*>/)[0], '<html lang="zh-CN" data-section-widths=' + quote + model.widths.join(',') + quote + ' class="js" data-section-rendering="' + model.version + '" data-hero-serif="zh">');
+    assert.equal(applySectionLayout(output, 'zh', model), output);
+    assert.equal(normalizeSectionBody(output), normalizeSectionBody(source));
   }
 });
 

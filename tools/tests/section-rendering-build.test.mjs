@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { buildCriticalCss } from '../build-critical-css.mjs';
 import { applySectionRendering } from '../build-section-rendering.mjs';
 import { readSectionLayout } from '../section-layout.mjs';
 
@@ -13,6 +14,7 @@ for (const [path, language] of [['index.html', 'zh'], ['en/index.html', 'en']]) 
     const model = readSectionLayout();
     assert.ok(applySectionRendering(html, language) === html, 'published HTML must be reproducible');
     assert.ok(html.includes('data-section-rendering="' + model.version + '"'));
+    assert.ok(html.includes('data-section-widths="' + model.widths.join(',') + '"'));
     assert.equal((html.match(/id="section-seed"/g) || []).length, 1);
     assert.ok(html.includes('<script id="section-seed">\n' + seed + '\n</script>'));
     assert.ok(html.indexOf('id="section-seed"') < html.indexOf('id="critical-css"'), 'restoration sizes must be available before the full stylesheet can render');
@@ -37,4 +39,12 @@ test('reapplying rendering metadata does not alter public content or translation
   assert.equal(text(applySectionRendering(en, 'en')), text(en));
   assert.ok(applySectionRendering(applySectionRendering(zh, 'zh'), 'zh') === zh, 'reapplying metadata must be idempotent');
   assert.notEqual(/id="themes"[^>]*style="([^"]+)"/.exec(zh)?.[1], /id="themes"[^>]*style="([^"]+)"/.exec(en)?.[1], 'English must not inherit Chinese placeholder sizes');
+});
+
+test('critical CSS can use head-selected section sizes without loading the full media model', async () => {
+  const css = await buildCriticalCss();
+  assert.ok(css.includes('content-visibility:var(--section-visibility,visible)'), 'critical CSS must respect the versioned head opt-in');
+  assert.ok(css.includes('contain-intrinsic-size:auto var(--section-cache-height,var(--sh))'), 'early rendering must use measured content-box estimates');
+  assert.ok(Buffer.byteLength(css) < 27 * 1024, 'early section guards must fit within the existing critical CSS budget');
+  assert.ok(!css.includes('--sh0:'), 'the measured formulas remain in HTML and the full stylesheet selects later widths');
 });

@@ -16,8 +16,8 @@
   var observer;
   var sizes;
   var printing = false;
-  var width = window.innerWidth;
-  var height = window.innerHeight;
+  var width = 0;
+  var height = 0;
   var heights = Object.create(null);
   var saveTimer = 0;
   var dirty = false;
@@ -48,8 +48,14 @@
     return section;
   }
   function eager() {
+    removeInitial();
     if (observer) observer.disconnect();
     sections.forEach(prepare);
+  }
+  function removeInitial() {
+    if (typeof NP.clearSectionInitial === 'function') NP.clearSectionInitial();
+    var style = document.getElementById('np-section-initial');
+    if (style) style.remove();
   }
   function removeSeed() {
     var style = document.getElementById('np-section-cache');
@@ -122,6 +128,7 @@
   function init() {
     if (initialized) return;
     initialized = true;
+    removeInitial();
     sections = Array.prototype.filter.call(document.querySelectorAll(selector), function (section) { return eligible(section) === section; });
     var media = window.matchMedia ? window.matchMedia('print') : null;
     printing = !!(media && media.matches);
@@ -130,6 +137,8 @@
       eager();
       return;
     }
+    width = window.innerWidth;
+    height = window.innerHeight;
     var seed = NP.sectionSeed;
     if (seed) {
       if (seed.version === version && seed.lang === root.lang && seed.width === width && seed.height === height && seed.heights) sections.forEach(function (section) {

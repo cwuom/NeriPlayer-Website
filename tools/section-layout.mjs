@@ -13,6 +13,12 @@ export const sectionLayoutFiles = [
 const digest = value => createHash('sha256').update(value).digest('hex');
 const attribute = (tag, name) => new RegExp('\\s' + name + '=("[^"]*"|\'[^\']*\')', 'i').exec(tag)?.[1].slice(1, -1);
 const removeAttribute = (tag, name) => tag.replace(new RegExp('\\s' + name + '=(?:"[^"]*"|\'[^\']*\')', 'gi'), '');
+function updateAttribute(tag, name, value) {
+  const pattern = new RegExp('(\\s' + name + '=)("[^"]*"|\'[^\']*\')', 'i');
+  return pattern.test(tag)
+    ? tag.replace(pattern, (_match, prefix, current) => prefix + current[0] + value + current[0])
+    : tag.replace(/>$/, ' ' + name + '="' + value + '">');
+}
 const sectionTags = /<section\b(?:"[^"]*"|'[^']*'|[^'">])*>/gi;
 const isStation = tag => (attribute(tag, 'class') || '').split(/\s+/).includes('station');
 
@@ -97,9 +103,7 @@ export function applySectionLayout(html, language, model = readSectionLayout()) 
   validateSectionLayout(model);
   if (!['zh', 'en'].includes(language)) throw new Error('Unknown section layout language: ' + language);
   const found = [];
-  const output = html.replace(/<html\b[^>]*>/i, tag => attribute(tag, 'data-section-rendering') === undefined
-    ? tag.replace(/>$/, ' data-section-rendering="' + model.version + '">')
-    : tag.replace(/(\sdata-section-rendering=)("[^"]*"|'[^']*')/i, (_match, name, value) => name + value[0] + model.version + value[0])).replace(sectionTags, tag => {
+  const output = html.replace(/<html\b[^>]*>/i, tag => updateAttribute(updateAttribute(tag, 'data-section-rendering', model.version), 'data-section-widths', model.widths.join(','))).replace(sectionTags, tag => {
     if (!isStation(tag)) return tag;
     const id = attribute(tag, 'id');
     if (['download', 'play'].includes(id)) return tag;

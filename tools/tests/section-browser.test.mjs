@@ -118,6 +118,7 @@ test('old and missing markers stay eager while print and reduced motion retain t
   }) });
   await visit(async page => {
     await page.emulateMedia({ media: 'print' });
+    await page.waitForFunction(() => [...document.querySelectorAll('.station[data-render-size]')].every(node => node.hasAttribute('data-render-ready')));
     assert.ok(await page.locator('.station[data-render-size]').evaluateAll(nodes => nodes.every(node => getComputedStyle(node).contentVisibility === 'visible')));
     await page.emulateMedia({ media: 'screen' });
     assert.ok(await page.locator('.station[data-render-size]').evaluateAll(nodes => nodes.every(node => node.hasAttribute('data-render-ready'))));
