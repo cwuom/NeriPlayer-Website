@@ -12,23 +12,24 @@ const tool = new URL('../build-github-snapshot.mjs', import.meta.url);
 const repos = ['cwuom/NeriPlayer', 'cwuom/NeriPlayer-Desktop'];
 const sha = 'sha256:' + 'a'.repeat(64);
 const release = repo => ({
-  tag_name: 'v1.2.3', published_at: '2026-10-31T00:00:00Z', draft: false,
-  html_url: `https://github.com/${repo}/releases/tag/v1.2.3`,
+  id: 1, tag_name: 'NeriPlayer-1.2.3', published_at: '2026-10-31T00:00:00Z', draft: false, prerelease: false,
+  html_url: `https://github.com/${repo}/releases/tag/NeriPlayer-1.2.3`,
   body: Array.from({ length: 9 }, (_, i) => `* Change ${i} by @cwuom in https://github.com/${repo}/pull/${i + 1}`).join('\n') + '\nPrivate build machinery not shown by the UI',
   assets: (repo === repos[0] ? ['app-arm64-v8a.apk', 'app-armeabi-v7a.apk', 'app-x86_64.apk', 'app-x86.apk'] : ['app-x64-setup.exe', 'app.msi', 'app-aarch64.dmg', 'app-x64.dmg', 'app.deb', 'app.rpm', 'app.AppImage']).map(name => ({
-    name, browser_download_url: `https://github.com/${repo}/releases/download/v1.2.3/${name}`, size: 1234567,
+    name, browser_download_url: `https://github.com/${repo}/releases/download/NeriPlayer-1.2.3/${name}`, size: 1234567,
     digest: sha, download_count: 42, state: 'uploaded', uploader: { login: 'not-needed' },
   })),
 });
-const history = () => [
-  { id: 1, assets: [{ name: 'app.apk', download_count: 1200 }, { name: 'notes.txt', download_count: 999 }, { name: 'app.xz', download_count: 80 }] },
-  { id: 2, assets: [{ name: 'old.apk', download_count: 300 }, { name: 'archive.zip', download_count: 50 }, { name: 'install.sh', download_count: 100 }] },
+const history = repo => [
+  release(repo),
+  { id: 2, tag_name: 'NeriPlayer-1.0.0', published_at: '2026-01-01T00:00:00Z', assets: [{ name: 'old.apk', download_count: 300 }, { name: 'archive.zip', download_count: 50 }, { name: 'install.sh', download_count: 100 }, { name: 'notes.txt', download_count: 999 }, { name: 'app.xz', download_count: 80 }] },
 ];
+const isHistory = path => path.includes('/releases?');
 async function module() {
   assert.ok(existsSync(tool), 'the deployment must generate a validated same-origin snapshot');
   return import(tool);
 }
-const request = async path => path.endsWith('/releases/latest') ? release(path.includes('Desktop') ? repos[1] : repos[0]) : path.includes('/releases?') ? history() : { stargazers_count: 4200, forks_count: 222, description: 'unused' };
+const request = async path => isHistory(path) ? history(path.includes('Desktop') ? repos[1] : repos[0]) : { stargazers_count: 4200, forks_count: 222, description: 'unused' };
 
 test('the snapshot preserves official asset identity and only the release fields used by the UI', async () => {
   const { buildSnapshot } = await module();
@@ -42,9 +43,24 @@ test('the snapshot preserves official asset identity and only the release fields
     assert.equal(value[key].latest.body.split('\n').length, 5);
     assert.deepEqual(Object.keys(value[key].latest.assets[0]).sort(), ['browser_download_url', 'digest', 'name', 'size']);
     assert.equal(value[key].latest.assets[0].digest, sha);
-    assert.deepEqual(value[key].stats, { count: 2, total: 1550, limited: false });
+    assert.deepEqual(value[key].stats, { count: 2, total: source.assets.length * 42 + 350, limited: false });
   }
   assert.ok(Buffer.byteLength(JSON.stringify(value)) < 6000);
+});
+
+test('model uploads, prereleases and drafts never replace the newest app release', async () => {
+  const { newestAppRelease, buildSnapshot } = await module();
+  const app = release(repos[0]);
+  const newer = { ...app, published_at: '2026-12-31T00:00:00Z' };
+  const model = { ...newer, id: 3, tag_name: 'vocal-separation-v3', assets: [{ name: 'model.zip', download_count: 5 }] };
+  const preview = { ...newer, id: 4, tag_name: 'NeriPlayer-2.0.0', prerelease: true };
+  assert.equal(newestAppRelease([model, preview, { ...newer, id: 5, draft: true }, app], 'android'), app);
+  const value = await buildSnapshot(async path => {
+    const result = await request(path);
+    return isHistory(path) && !path.includes('Desktop') ? [model, preview, ...result] : result;
+  });
+  assert.equal(value.android.latest.tag_name, 'NeriPlayer-1.2.3');
+  assert.equal(value.android.stats.count, 3, 'model uploads do not count as app releases');
 });
 
 test('history pagination keeps cumulative statistics beyond the first one hundred releases', async () => {
@@ -53,10 +69,11 @@ test('history pagination keeps cumulative statistics beyond the first one hundre
   const value = await buildSnapshot(async path => {
     calls.push(path);
     if (!path.includes('/releases?')) return request(path);
-    return path.endsWith('page=1') ? Array.from({ length: 100 }, (_, i) => ({ id: i + 1, assets: [{ name: 'app.apk', download_count: 2 }] })) : [{ id: 101, assets: [{ name: 'app.apk', download_count: 3 }] }];
+    const older = (id, download_count) => ({ id, tag_name: 'NeriPlayer-0.' + id, published_at: '2026-01-01T00:00:00Z', assets: [{ name: 'app.zip', download_count }] });
+    return path.endsWith('page=1') ? [...(await request(path)).slice(0, 1), ...Array.from({ length: 99 }, (_, i) => older(i + 2, 2))] : [older(101, 3)];
   });
   assert.equal(calls.filter(path => path.endsWith('page=2')).length, 2);
-  assert.deepEqual(value.android.stats, { count: 101, total: 203, limited: false });
+  assert.deepEqual(value.android.stats, { count: 101, total: 4 * 42 + 99 * 2 + 3, limited: false });
 });
 
 test('invalid metadata, incomplete uploads and upstream failures leave the existing snapshot intact', async () => {
@@ -70,14 +87,15 @@ test('invalid metadata, incomplete uploads and upstream failures leave the exist
       await assert.rejects(refreshSnapshot({ output: file, request: async path => {
         if (fault === 'network' && path.includes('Desktop')) throw new Error('offline');
         const result = structuredClone(await request(path));
-        if (path.endsWith('/releases/latest')) {
-          if (fault === 'digest') result.assets[0].digest = 'sha256:broken';
-          if (fault === 'asset-url') result.assets[0].browser_download_url = 'https://mirror.test/file.apk';
-          if (fault === 'missing-platform' && path.includes('Desktop')) result.assets = [];
-          if (fault === 'upload') result.assets[0].state = 'new';
-          if (fault === 'unrecognized-package' && path.includes('Desktop')) result.assets = [{ ...result.assets[0], name: 'notes.zip' }];
+        if (isHistory(path)) {
+          const [latest] = result;
+          if (fault === 'digest') latest.assets[0].digest = 'sha256:broken';
+          if (fault === 'asset-url') latest.assets[0].browser_download_url = 'https://mirror.test/file.apk';
+          if (fault === 'missing-platform' && path.includes('Desktop')) latest.assets = [];
+          if (fault === 'upload') latest.assets[0].state = 'new';
+          if (fault === 'unrecognized-package' && path.includes('Desktop')) latest.assets = [{ ...latest.assets[0], name: 'notes.zip' }];
+          if (fault === 'stats') latest.assets[0].download_count = -1;
         }
-        if (fault === 'stats' && path.includes('/releases?')) result[0].assets[0].download_count = -1;
         return result;
       } }), undefined, fault);
       assert.equal(await readFile(file, 'utf8'), previous, fault + ' must leave the last valid bytes untouched');
@@ -102,7 +120,7 @@ test('unknown upstream digests stay unknown while valid digests remain unchanged
   for (const checksum of [undefined, null, '', sha]) {
     const value = await buildSnapshot(async path => {
       const result = structuredClone(await request(path));
-      if (path.endsWith('/releases/latest')) for (const asset of result.assets) asset.digest = checksum;
+      if (isHistory(path)) for (const asset of result[0].assets) asset.digest = checksum;
       return result;
     });
     assert.equal(value.android.latest.assets[0].digest, checksum || null);
@@ -114,7 +132,7 @@ test('a published release may omit individual formats while retaining a valid in
   const { buildSnapshot, validateSnapshot } = await module();
   const value = await buildSnapshot(async path => {
     const result = structuredClone(await request(path));
-    if (path.endsWith('/releases/latest')) result.assets = result.assets.slice(0, 1);
+    if (isHistory(path)) result[0].assets = result[0].assets.slice(0, 1);
     return result;
   });
   assert.equal(validateSnapshot(value), true);
@@ -195,7 +213,7 @@ test('the CLI writes its schedule or manual decision to the standard GitHub outp
   const previous = await buildSnapshot(request, new Date(), { siteRevision: revision });
   const preload = join(dir, 'fetch-fixture.mjs');
   const fixtures = Object.fromEntries(await Promise.all([
-    'repos/' + repos[0], ...repos.flatMap(repo => ['repos/' + repo + '/releases/latest', 'repos/' + repo + '/releases?per_page=100&page=1']),
+    'repos/' + repos[0], ...repos.map(repo => 'repos/' + repo + '/releases?per_page=100&page=1'),
   ].map(async path => [path, await request(path)])));
   await writeFile(preload, `const fixtures = ${JSON.stringify(fixtures)};\nconst previous = ${JSON.stringify(previous)};\nglobalThis.fetch = async (url, options) => {\n  if (url === 'https://neri.kano.kim/assets/data/github.json') {\n    if (!options.signal || options.cache !== 'no-cache') throw new Error('The published snapshot must have a timeout and revalidate');\n    return { ok: true, json: async () => previous };\n  }\n  const result = fixtures[url.replace('https://api.github.com/', '')];\n  if (!result) throw new Error('Unexpected request');\n  return { ok: true, json: async () => result };\n};\n`);
   try {

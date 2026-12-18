@@ -1,561 +1,326 @@
-/* NeriPlayer site · main —— 启动顺序、导航、路线图与锚点跳转 */
-(function () {
-  'use strict';
-
-  var NP = window.NP;
-  var M = NP.math;
-  var $ = NP.$;
-  var $$ = NP.$$;
-
-  function navH() { var n = $('#nav'); return n ? n.offsetHeight : 64; }
-  function targetY(id) {
-    if (id === 'top' || !id) return 0;
-    var el = document.getElementById(id);
-    if (!el) return null;
-    var extra = el.classList.contains('station') ? 10 : 24;
-    return NP.absTop(el) - navH() - extra;
-  }
-
-  var fontGroups = [
-    { files: ['content-fonts', 'desktop-fonts'], selector: '.station,.footer', margin: '200px 0px' },
-    { files: ['phone-fonts'], selector: '.device:not(.is-shot)', margin: '1200px 0px' },
-  ];
-  var assetBase = document.currentScript.src.replace(/[?#].*$/, '').replace(/js\/main(?:\.min)?\.js$/, 'css/');
-  var fontVersion = document.currentScript.dataset && document.currentScript.dataset.fontVersion;
-  function loadFonts(group) {
-    if (group.pending) return group.pending;
-    var loaded = group.loaded || (group.loaded = {});
-    group.pending = Promise.all(group.files.map(function (name) {
-      if (loaded[name]) return true;
-      return new Promise(function (resolve) {
-        var attempts = 0;
-        function request() {
-          var link = document.createElement('link');
-          link.rel = 'stylesheet';
-          link.href = assetBase + name + '.css' + (fontVersion ? '?v=' + fontVersion : '');
-          link.dataset.contentFont = name;
-          attempts++;
-          link.onload = function () { loaded[name] = true; resolve(true); };
-          link.onerror = function () {
-            link.remove();
-            if (attempts < 3) setTimeout(request, attempts === 1 ? 250 : 750);
-            else resolve(false);
-          };
-          document.head.appendChild(link);
-        }
-        request();
-      });
-    })).then(function (results) {
-      if (results.indexOf(false) !== -1) group.pending = null;
-      return results.indexOf(false) === -1;
-    });
-    return group.pending;
-  }
-  var fontSections = new WeakMap();
-  function prepareSectionFonts(section) {
-    if (NP.sections) NP.sections.prepare(section);
-    if (fontSections.has(section)) return fontSections.get(section);
-    var pending = Promise.all([stylesLoaded, loadFonts(fontGroups[0])]).then(function (ready) {
-      if (!ready[1]) { fontSections.delete(section); return false; }
-      section.setAttribute('data-fonts-preparing', '');
-      return new Promise(function (resolve) {
-        // 先让浏览器按此章节的真实字体栈请求字形，避免遍历仿真器或强制加载平台未选用的字体
-        requestAnimationFrame(function () { setTimeout(function () {
-          var fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
-          fontsReady.then(function () {
-            section.setAttribute('data-fonts-ready', '');
-            section.removeAttribute('data-fonts-preparing');
-            resolve(true);
-          }, function () {
-            section.removeAttribute('data-fonts-preparing');
-            fontSections.delete(section);
-            resolve(false);
-          });
-        }, 0); });
-      });
-    });
-    fontSections.set(section, pending);
-    return pending;
-  }
-  function fontsFor(target) {
-    if (!target || target.id === 'top') return Promise.resolve();
-    if (NP.sections) NP.sections.prepare(target);
-    var section = target.closest('.station,.footer');
-    var pending = section ? [prepareSectionFonts(section)] : [loadFonts(fontGroups[0])];
-    fontGroups.slice(1).forEach(function (group) {
-      if (target.matches(group.selector) || target.querySelector(group.selector) || target.closest(group.selector)) pending.push(loadFonts(group));
-    });
-    return Promise.all(pending);
-  }
-  var previewSelector = '.device:not(.is-shot),[data-app-preview],#deskStage';
-  function prepareFor(target) {
-    if (NP.sections && target) NP.sections.prepare(target);
-    if (target && (target.matches(previewSelector) || target.querySelector(previewSelector) || target.closest(previewSelector))) return NP.preparePreviews();
-    return Promise.resolve();
-  }
-  function initFontLoading() {
-    fontGroups.forEach(function (group, index) {
-      if (!window.IntersectionObserver) {
-        if (index === 0) $$(group.selector).forEach(prepareSectionFonts);
-        else loadFonts(group);
-        return;
-      }
-      var observer = new IntersectionObserver(function (entries) {
-        if (index === 0) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) prepareSectionFonts(entry.target).then(function (ready) {
-              if (ready) observer.unobserve(entry.target);
-            });
-          });
-          return;
-        }
-        if (entries.some(function (entry) { return entry.isIntersecting; })) loadFonts(group).then(function (ready) {
-          if (ready) observer.disconnect();
-        });
-      }, { rootMargin: group.margin });
-      $$(group.selector).forEach(function (el) { observer.observe(el); });
-    });
-    if (location.hash) fontsFor(document.getElementById(location.hash.slice(1)));
-  }
-
-  var anchorIntent;
-  function alignAnchor() {
-    if (!anchorIntent || !NP.baseReady) return;
-    var y = targetY(anchorIntent.id);
-    if (y === null) return;
-    if (anchorIntent.instant) { if (Math.abs(y - window.scrollY) >= 1) NP.scrollTo(y, true); }
-    else if (NP.retargetScroll) NP.retargetScroll(y);
-  }
-  function navigateTo(id, instant) {
-    var target = document.getElementById(id);
-    if (NP.sections && target) NP.sections.prepare(target);
-    var y = targetY(id);
-    if (y === null) return false;
-    var intent = anchorIntent = { id: id, instant: !!instant };
-    if (!instant) NP.scrollTo(y);
-    stylesLoaded.then(function () { if (anchorIntent === intent) alignAnchor(); });
-    Promise.all([stylesLoaded, fontsFor(target), prepareFor(target)]).then(function () {
-      return new Promise(requestAnimationFrame);
-    }).then(function () {
-      return document.fonts && document.fonts.ready;
-    }).then(function () { return new Promise(requestAnimationFrame); }).then(function () {
-      // 旧页面可能暂时保留旧 core，等它最长 2.1 秒的滚动结束再校准一次
-      if (!NP.retargetScroll || !NP.smoothScroll.isAnimating) {
-        setTimeout(function () {
-          if (anchorIntent !== intent) return;
-          var y = targetY(intent.id);
-          anchorIntent = null;
-          if (y !== null && Math.abs(y - window.scrollY) >= 1) NP.scrollTo(y, true);
-        }, 2200);
-        return;
-      }
-      var quietFrames = 0;
-      function finish() {
-        if (anchorIntent !== intent) return;
-        if (NP.smoothScroll.isAnimating() || (document.fonts && document.fonts.status === 'loading')) quietFrames = 0;
-        else {
-          relayout();
-          quietFrames = NP.smoothScroll.isAnimating() ? 0 : quietFrames + 1;
-          if (quietFrames >= 2) { anchorIntent = null; return; }
-        }
-        requestAnimationFrame(finish);
-      }
-      finish();
-    }, function () { if (anchorIntent === intent) anchorIntent = null; });
-    return true;
-  }
-  function cancelAnchor() { anchorIntent = null; }
-
-  /* ---------- 导航与路线图 ---------- */
-  var nav = {
-    stops: [],
-    idx: -1,
-    hidden: false,
-    solid: false,
-    init: function () {
-      this.el = $('#nav');
-      this.route = $('#route');
-      this.ink = $('#routeInk');
-      this.cat = $('#routeCat');
-      this.items = $$('.route__stops li');
-      this.links = $$('.nav__links a');
-      this.inkLen = 0;
-      document.addEventListener('click', function (e) {
-        var a = e.target.closest && e.target.closest('a[href^="#"]');
-        if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
-        var id = (a.getAttribute('href') || '').slice(1);
-        if (id === 'main') return;
-        if (!document.getElementById(id)) return;
-        e.preventDefault();
-        menu.close();
-        navigateTo(id);
-        if (history.replaceState) history.replaceState(null, '', id === 'top' ? location.pathname + location.search : '#' + id);
-      });
-      window.addEventListener('touchstart', cancelAnchor, { passive: true });
-      window.addEventListener('pointerdown', cancelAnchor, { passive: true });
-      window.addEventListener('wheel', cancelAnchor, { passive: true });
-      window.addEventListener('pageshow', function (e) { if (e.persisted) cancelAnchor(); });
-      window.addEventListener('keydown', function (e) {
-        if (/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key) && !e.altKey && !e.ctrlKey && !e.metaKey) cancelAnchor();
-      });
-    },
-    measure: function () {
-      this.stops = $$('[data-station]').map(function (el) {
-        return { i: +el.getAttribute('data-station'), y: NP.absTop(el), id: el.id };
-      });
-      this.railH = this.route ? this.route.clientHeight : 0;
-      if (this.railH && !this.inkLen && this.ink && this.ink.getTotalLength) this.inkLen = this.ink.getTotalLength();
-      this.routePos = null;
-      this.idx = -1;
-    },
-    update: function () {
-      var s = this.stops;
-      if (!s.length) return;
-      var sy = NP.scroll.y;
-      var y = sy + NP.vp.h * 0.4;
-      var i = 0;
-      while (i < s.length - 1 && s[i + 1].y <= y) i++;
-      if (i !== this.idx) {
-        this.idx = i;
-        // 路线图上没有站务室，FAQ 时停在终点
-        var stop = Math.min(i, this.items.length - 1);
-        this.items.forEach(function (li, k) {
-          li.classList.toggle('is-on', k === stop);
-          li.classList.toggle('is-passed', k < stop);
-        });
-        var href = '#' + s[i].id;
-        this.links.forEach(function (a) { a.classList.toggle('is-on', a.getAttribute('href') === href); });
-      }
-      // 路线进度按站计：当前站 + 到下一站的比例，与等距排布的站点对齐
-      var last = this.items.length - 1;
-      var next = s[Math.min(i + 1, s.length - 1)];
-      var frac = next.y > s[i].y ? M.clamp((y - s[i].y) / (next.y - s[i].y)) : 0;
-      var pos = last > 0 ? M.clamp((i + frac) / last) : 0;
-      var routePos = pos.toFixed(4);
-      if (routePos !== this.routePos && this.ink) this.ink.style.strokeDashoffset = (1 - pos).toFixed(4);
-      if (routePos !== this.routePos && this.cat && this.railH && this.inkLen) {
-        var pt = this.ink.getPointAtLength(this.inkLen * pos);
-        var ty = (pt.y / 600) * this.railH;
-        this.cat.style.transform = 'translate3d(' + (pt.x - 12).toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0)';
-      }
-      this.routePos = routePos;
-      var solid = sy > 24;
-      if (solid !== this.solid) { this.solid = solid; this.el.classList.toggle('is-solid', solid); }
-      var vy = NP.scroll.vy;
-      var hide = sy > NP.vp.h * 0.9 && vy > 60 && !menu.isOpen;
-      var show = vy < -40 || sy < NP.vp.h * 0.5;
-      if (hide && !this.hidden) { this.hidden = true; this.el.classList.add('is-hidden'); }
-      else if (show && this.hidden) { this.hidden = false; this.el.classList.remove('is-hidden'); }
-    },
+/* NeriPlayer 官网交互。滚动特效写在 CSS 里，由合成线程执行；这里只管歌曲、歌词和需要换内容的几幕。
+   没在播放、也没在滚动时没有任何逐帧循环；音频点了播放才下载。 */
+(() => {
+  const $ = (q, r = document) => r.querySelector(q);
+  const $$ = (q, r = document) => [...r.querySelectorAll(q)];
+  const root = document.documentElement;
+  const song = JSON.parse($('#song').textContent);
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+  const watch = (els, fn, rootMargin = '0px') => {
+    const io = new IntersectionObserver(es => es.forEach(e => fn(e.target, e.isIntersecting, e, io)), { rootMargin });
+    els.forEach(el => io.observe(el));
   };
 
-  /* ---------- 移动端目录 ---------- */
-  var menu = {
-    isOpen: false,
-    init: function () {
-      this.el = $('#menu');
-      this.btn = $('#burger');
-      if (!this.el || !this.btn) return;
-      var self = this;
-      $$('.menu__list a').forEach(function (a, k) { a.style.setProperty('--k', k); });
-      this.btn.addEventListener('click', function () { self.isOpen ? self.close() : self.open(); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') self.close(); });
-    },
-    open: function () {
-      this.isOpen = true;
-      this.el.hidden = false;
-      this.el.style.pointerEvents = '';
-      void this.el.offsetWidth;
-      this.el.classList.add('is-open');
-      this.btn.setAttribute('aria-expanded', 'true');
-      this.btn.setAttribute('aria-label', NP.L('关闭目录', 'Close menu'));
-      NP.lockScroll(true);
-      $('#nav').classList.remove('is-hidden');
-    },
-    close: function () {
-      if (!this.isOpen) return;
-      var el = this.el;
-      this.isOpen = false;
-      el.classList.remove('is-open');
-      el.style.pointerEvents = 'none';
-      this.btn.setAttribute('aria-expanded', 'false');
-      this.btn.setAttribute('aria-label', NP.L('打开目录', 'Open menu'));
-      NP.lockScroll(false);
-      setTimeout(function () { if (!menu.isOpen) el.hidden = true; }, 450);
-    },
+  /* ---------- 星轨：歌放得越久，弧线越长；滚动时整片天空绕着北极星转（CSS） ---------- */
+  const INK = ['#ffffff', '#cfc6ff', '#a9b5f5', '#f3d3b4'];
+  const skies = $$('canvas[data-sky]').map(el => ({ el, box: el.closest('.skybox, .end__sky'), end: el.dataset.sky === 'end', seen: false, stars: [], drawn: -1 }));
+  function seedSky(s) {
+    const { clientWidth: w, clientHeight: h, offsetTop: dy } = s.el;
+    const k = Math.min(devicePixelRatio || 1, w > 1000 ? 1.5 : 2);
+    s.el.width = w * k;
+    s.el.height = h * k;
+    s.k = k;
+    const top = s.box.getBoundingClientRect().top;
+    const quiet = $$(s.end ? '.end .ln > p, .end h2' : '.hero__copy, h1').map(e => { const r = e.getBoundingClientRect(); return [r.left, r.right, r.top - top, r.bottom - top, /^H/.test(e.tagName) ? .5 : .2]; });
+    // 北极星的位置，所有弧线都绕着它转。开场时放在正文右上方的空处，窄屏放在标题上方
+    s.x = w * (s.end ? .82 : .87);
+    const y = s.end ? h * .3 : w > 1080 ? clamp($('.hero__copy').getBoundingClientRect().top - top - 64, 104, 320) : 92;
+    s.y = y - dy;
+    if (!s.end) { s.el.parentNode.style.setProperty('--px', `${s.x}px`); s.el.parentNode.style.setProperty('--py', `${y}px`); }
+    const reach = Math.hypot(Math.max(s.x, w - s.x), Math.max(s.y, h - s.y));
+    let n = 7;
+    const rnd = () => (n = n * 16807 % 2147483647) / 2147483647;
+    s.stars = Array.from({ length: Math.round(Math.min(340, 120 + w / 6)) }, () => ({
+      r: 14 + reach * Math.sqrt(rnd()), a: rnd() * Math.PI * 2, w: .5 + rnd() ** 3 * 1.7, o: .16 + rnd() ** 2 * .62, c: INK[Math.floor(rnd() ** 1.6 * 4)],
+    }));
+    // 弧线经过正文的地方画淡一些，不和字抢
+    for (const p of s.stars) {
+      const x = s.x + p.r * Math.cos(p.a - .1);
+      const py = y + p.r * Math.sin(p.a - .1);
+      for (const q of quiet) if (x > q[0] - 50 && x < q[1] + 30 && py > q[2] - 40 && py < q[3] + 40) p.o *= q[4];
+    }
+    s.drawn = -1;
+  }
+  function drawSky(s, t) {
+    const sweep = s.end ? .95 : .06 + t / song.len * .9;
+    if (Math.abs(sweep - s.drawn) < .0012) return;
+    s.drawn = sweep;
+    const g = s.el.getContext('2d');
+    g.setTransform(s.k, 0, 0, s.k, 0, 0);
+    g.clearRect(0, 0, s.el.clientWidth, s.el.clientHeight);
+    g.lineCap = 'round';
+    for (const p of s.stars) {
+      g.beginPath();
+      g.arc(s.x, s.y, p.r, p.a - sweep, p.a);
+      g.globalAlpha = p.o;
+      g.lineWidth = p.w;
+      g.strokeStyle = p.c;
+      g.stroke();
+    }
+    g.globalAlpha = .95;
+    g.fillStyle = '#fff';
+    g.beginPath();
+    g.arc(s.x, s.y, 1.9, 0, 7);
+    g.fill();
+  }
+
+  /* ---------- 歌词 ----------
+     和应用一样：一道半个字宽的柔光从左扫到右，位置按每个字的真实宽度和时间算；
+     唱到的字浮起一点，换行时各行依次弹上去（CSS 里的弹簧曲线） */
+  const lineAt = t => { let i = 0; while (i + 1 < song.lines.length && song.lines[i + 1][0] <= t) i++; return i; };
+  function sung(i, count, t) {
+    const [from, to, starts] = song.lines[i];
+    if (count === starts.length) return starts.filter(s => s <= t).length;
+    return t < from ? 0 : Math.min(count, Math.floor((t - from) / (to - from) * count) + 1);
+  }
+  function light(words, n) {
+    if (words.lit === n) return;
+    words.lit = n;
+    words.forEach((w, k) => w.classList.toggle('on', k < n));
+  }
+  const lists = $$('.lyr').map(el => ({ el, ol: $('ol', el), inSong: !!el.closest('[data-scene=song]'), seen: false, i: -1, items: $$('li', el).map(li => ({ li, b: $('b', li), words: $$('.w', li), cuts: null })) }));
+  function paintList(l, t) {
+    const i = lineAt(t);
+    if (i !== l.i) {
+      l.i = i;
+      l.ol.style.setProperty('--i', i);
+      l.items.forEach(({ li, words }, k) => {
+        // 唱过的行比没唱的多糊一级
+        li.className = k === i ? 'now' : `b${Math.min(Math.abs(k - i) + (k < i), 3)}`;
+        if (k !== i) light(words, 0);
+      });
+    }
+    const it = l.items[i];
+    if (!it.cuts) {
+      const css = getComputedStyle(l.el);
+      const x = it.b.offsetLeft;
+      it.cuts = { at: it.words.map(w => [w.offsetLeft - x, w.offsetWidth]), fade: parseFloat(css.getPropertyValue('--fade')) * parseFloat(css.fontSize) };
+      it.cuts.all = it.cuts.at.reduce((m, [a, w]) => Math.max(m, a + w), 1);
+    }
+    const [, to, starts] = song.lines[i];
+    const n = sung(i, it.words.length, t);
+    light(it.words, n);
+    const { at, fade, all } = it.cuts;
+    let x = 0;
+    if (n) {
+      const end = n < starts.length ? starts[n] : to;
+      x = at[n - 1][0] + at[n - 1][1] * clamp((t - starts[n - 1]) / (end - starts[n - 1]), 0, 1);
+    }
+    const edge = Math.round((x / all * (all + fade) - fade) * 4) / 4;
+    if (it.edge === edge) return;
+    it.edge = edge;
+    it.b.style.setProperty('--x0', `${edge}px`);
+    it.b.style.setProperty('--x1', `${edge + fade}px`);
+  }
+
+  /* ---------- 播放演示曲 ---------- */
+  let audio = null;
+  const played = [];
+  let time = song.idle;
+  let frame = 0;
+  let playing = false;
+  let live = false;
+  let line = -2;
+  const heads = $$('.ln[data-line]').map(el => ({ el, i: +el.dataset.line, words: $$('h2 .w', el) }));
+  const clip = $('[data-pclip]');
+  const now = $('[data-now]');
+  const clip2 = $('[data-hclip]');
+  const now2 = $('[data-now2]');
+  const mini = $('#mini');
+  const cur = $('[data-cur]');
+  const bar = $('.mini__bar');
+  const say = $$('[data-toggle-label]');
+  const write = (el, s) => { if (el.textContent !== s) el.textContent = s; };
+
+  function paintSong(t) {
+    for (const l of lists) if (l.inSong && l.seen) paintList(l, t);
+    clip2.setAttribute('width', (160 * t / song.len).toFixed(1));
+    write(now2, clock(t).padStart(5, '0'));
+  }
+  function paint(t) {
+    const i = lineAt(t);
+    if (i !== line) {
+      line = i;
+      for (const h of heads) if (h.i !== i) { h.el.classList.remove('is-singing'); light(h.words, 0); }
+      cur.textContent = song.lines[i][3];
+    }
+    for (const l of lists) if (!l.inSong && l.seen) paintList(l, t);
+    for (const h of heads) if (h.i === i) {
+      const on = live && t >= song.lines[i][0] - .2 && t <= song.lines[i][1] + .6;
+      h.el.classList.toggle('is-singing', on);
+      if (on) light(h.words, sung(i, h.words.length, t));
+    }
+    clip.setAttribute('width', (380 * t / song.len).toFixed(1));
+    write(now, clock(t));
+    if (live) bar.style.transform = `scaleX(${(t / song.len).toFixed(4)})`;
+    for (const s of skies) if (s.seen) drawSky(s, t);
+    if (playing) paintSong(t);
+  }
+  function tick() {
+    time = audio.currentTime;
+    paint(time);
+    frame = requestAnimationFrame(tick);
+  }
+  function setPlaying(on) {
+    playing = on;
+    root.classList.toggle('is-playing', on);
+    for (const s of say) s.textContent = song.say[+on];
+    cancelAnimationFrame(frame);
+    if (on) frame = requestAnimationFrame(tick);
+  }
+  function load() {
+    if (audio) return;
+    audio = new Audio(song.src);
+    audio.addEventListener('play', () => { live = true; setPlaying(true); showMini(); played.forEach(f => f()); });
+    audio.addEventListener('pause', () => setPlaying(false));
+    audio.addEventListener('ended', () => {
+      live = false;
+      setPlaying(false);
+      audio.currentTime = time = song.idle;
+      line = -2;
+      paint(time);
+      showMini();
+    });
+  }
+  function play(from) {
+    load();
+    if (from !== undefined) audio.currentTime = time = from;
+    audio.play().catch(() => setPlaying(false));
+  }
+
+  /* 页面里已经看得到播放窗口时，迷你播放器就不出来挡着 */
+  const stages = new Set();
+  function showMini() { mini.classList.toggle('on', live && !stages.size); }
+  watch($$('.stage .win, .song .pin'), (el, on) => { stages[on ? 'add' : 'delete'](el); showMini(); }, '-25% 0px');
+
+  /* ---------- 停住的几幕：滚到第几步，就换第几份内容 ---------- */
+  const scenes = $$('[data-scene]').map(el => ({ el, pin: $('.pin', el), n: +el.dataset.steps || 0, k: 0, seen: false, top: 0, len: 0, parts: $$('[data-k]', el), keys: $$('[data-go]', el) }));
+  const measure = s => { s.top = s.el.getBoundingClientRect().top + scrollY; s.len = s.el.offsetHeight - s.pin.offsetHeight; };
+  function show(s, k) {
+    if (k === s.k) return;
+    s.k = k;
+    for (const p of s.parts) p.classList.toggle('on', +p.dataset.k === k);
+    const bg = s.parts[k].style.backgroundImage.match(/rgb\([^)]*\)/);
+    if (bg) nav.style.setProperty('--tone', bg[0]);
+    s.keys.forEach((b, i) => {
+      const tab = b.getAttribute('role') === 'tab';
+      b.setAttribute(tab ? 'aria-selected' : 'aria-pressed', String(i === k));
+      if (tab) b.tabIndex = i === k ? 0 : -1;
+    });
+  }
+  function go(s, k, focus) {
+    measure(s);
+    if (s.len > 40) scrollTo({ top: s.top + (k + .5) / s.n * s.len });
+    else show(s, k);
+    if (focus) s.keys[k].focus({ preventScroll: true });
+  }
+  const [FROM, TO] = [song.lines[5][0] - .1, song.lines[9][1]];
+  function step() {
+    queued = 0;
+    for (const s of scenes) if (s.seen && s.len > 40) {
+      const p = clamp((scrollY - s.top) / s.len, 0, 1);
+      if (s.n) show(s, Math.min(s.n - 1, Math.floor(p * s.n)));
+      else if (!playing) paintSong(FROM + (TO - FROM) * p);
+    }
+  }
+  let queued = 0;
+  const onScroll = () => { if (!queued && scenes.some(s => s.seen)) queued = requestAnimationFrame(step); };
+  addEventListener('scroll', onScroll, { passive: true });
+  const sceneOf = new Map(scenes.map(s => [s.el, s]));
+  watch(scenes.map(s => s.el), (el, on) => { const s = sceneOf.get(el); s.seen = on; if (on) { measure(s); onScroll(); } }, '10% 0px');
+  // 没看过的截图先不下载，快滚到时才准备
+  watch(scenes.map(s => s.el), (el, on, e, io) => { if (on) { el.classList.add('is-warm'); io.unobserve(el); } }, '120% 0px');
+
+  const listOf = new Map(lists.map(l => [l.el, l]));
+  watch(lists.map(l => l.el), (el, on) => {
+    const l = listOf.get(el);
+    l.seen = on;
+    if (!on) return;
+    if (!l.inSong || playing) paintList(l, time);
+    else if (scenes.some(s => !s.n && s.len > 40)) onScroll();
+    else paintSong(song.idle);
+  });
+  // 字体到位或者宽度变了，每个字的位置要重新量
+  const remeasure = () => {
+    for (const l of lists) { for (const it of l.items) { it.cuts = null; it.edge = null; } if (l.seen) paintList(l, l.inSong && !playing ? song.lines[l.i < 0 ? 6 : l.i][0] : time); }
+    for (const s of scenes) if (s.seen) measure(s);
+    onScroll();
   };
+  document.fonts?.ready.then(remeasure);
 
-  /* ---------- 启动 ---------- */
-  function relayout() { nav.measure(); alignAnchor(); }
-  var sectionLayoutQueued = false;
-  function sectionPrepared() {
-    if (sectionLayoutQueued) return;
-    sectionLayoutQueued = true;
-    requestAnimationFrame(function () { setTimeout(function () {
-      sectionLayoutQueued = false;
-      relayout();
-    }, 0); });
-  }
-
-  /* 还没加载完的图片先透明，解码后淡入，不会“啪”一下冒出来 */
-  var imageObserver;
-  function fadeImages(scope) {
-    var images = scope ? (scope.tagName === 'IMG' ? [scope] : $$('img', scope)) : $$('img');
-    var pending = images.filter(function (img) {
-      if (NP.env.reduced || (img.complete && img.naturalWidth)) { img.classList.remove('img-wait'); return false; }
-      return !img._npFadeBound && !img.classList.contains('theme-ghost');
-    });
-    pending.forEach(function (img) {
-      img._npFadeBound = true;
-      img.classList.add('img-wait');
-      var done = function () {
-        img.removeEventListener('load', loaded);
-        img.removeEventListener('error', done);
-        requestAnimationFrame(function () { img.classList.remove('img-wait'); });
-      };
-      function loaded() {
-        // 等图片真正加载时再检查淡入，避免读取懒加载图片的样式唤醒整台模拟器
-        var ownTransition = getComputedStyle(img).transitionDuration.split(',').some(function (d) { return parseFloat(d) > 0; });
-        if (!ownTransition) img.classList.add('img-fade');
-        if (img.decode) img.decode().then(done, done); else done();
-      }
-      img.addEventListener('load', loaded);
-      img.addEventListener('error', done);
-    });
-    if (!imageObserver && window.MutationObserver) {
-      imageObserver = new MutationObserver(function (records) {
-        records.forEach(function (record) { Array.prototype.forEach.call(record.addedNodes, function (node) {
-          if (node.nodeType === 1 && (node.tagName === 'IMG' || node.querySelector('img'))) fadeImages(node);
-        }); });
-      });
-      imageObserver.observe($('#main'), { childList: true, subtree: true });
+  document.addEventListener('click', e => {
+    const key = e.target.closest('[data-go]');
+    if (key) return go(sceneOf.get(key.closest('[data-scene]')), +key.dataset.go);
+    const seek = e.target.closest('[data-seek]');
+    if (seek) return play(+seek.dataset.seek);
+    if (e.target.closest('[data-toggle]')) {
+      if (audio && !audio.paused) audio.pause();
+      else play(audio ? undefined : song.lines[lineAt(song.idle)][0]);
     }
+  });
+  for (const box of $$('[role=tablist]')) box.addEventListener('keydown', e => {
+    const s = sceneOf.get(box.closest('[data-scene]'));
+    const to = { ArrowRight: s.k + 1, ArrowLeft: s.k - 1, Home: 0, End: s.n - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    go(s, (to + s.n) % s.n, true);
+  });
+
+  /* ---------- 进入视野 ---------- */
+  const skyOf = new Map(skies.map(s => [s.box, s]));
+  watch(skies.map(s => s.box), (el, on) => {
+    const s = skyOf.get(el);
+    s.seen = on;
+    if (on) { if (!s.stars.length) seedSky(s); drawSky(s, time); }
+  });
+  let width = innerWidth;
+  addEventListener('resize', () => {
+    for (const s of scenes) if (s.seen) measure(s);
+    // 手机地址栏收起只改高度，不用重画
+    if (innerWidth === width) return;
+    width = innerWidth;
+    for (const s of skies) { s.stars = []; if (s.seen) { seedSky(s); drawSky(s, time); } }
+    remeasure();
+  });
+  if (!still.matches) {
+    const late = heads.map(h => h.el).filter(el => el.getBoundingClientRect().top > innerHeight);
+    late.forEach(el => el.classList.add('pre'));
+    watch(late, (el, on, e, io) => { if (on) { el.classList.add('in'); io.unobserve(el); } }, '0px 0px -16%');
   }
+  // 顶栏跟着下面那一节的底色走
+  const nav = $('#nav');
+  const tint = $('meta[name="theme-color"]');
+  const under = new Set();
+  watch($$('[data-nav]'), (el, on) => {
+    under[on ? 'add' : 'delete'](el);
+    const tone = [...under].pop()?.dataset.nav || 'page';
+    nav.dataset.tone = tone;
+    const page = getComputedStyle(root);
+    tint.content = tone === 'page' ? page.getPropertyValue('--bg').trim() : '#0c0c20';
+  }, '-4% 0px -95%');
+  watch([$('#edge')], (el, on) => nav.classList.toggle('is-scrolled', !on));
 
-  function bootShell() {
-    // 先读取滚动位置，再写入视口和主题，避免启动时强制重排整页
-    NP.smoothScroll.init();
-    NP.measure(true);
-    NP.motion.initTheme();
-    nav.init();
-    menu.init();
-    var hash = location.hash.replace('#', '');
-    if (hash) navigateTo(hash, true);
-    // 主题与导航先完成一次布局，动画装饰放到下个任务，避免合成长任务
-    setTimeout(finishShell, 0);
-  }
+  /* ---------- 音效面板：快滚到时才加载 ---------- */
+  watch($$('.dsp'), (el, on, e, io) => {
+    if (!on) return;
+    io.unobserve(el);
+    import(new URL(el.dataset.src, location)).then(m => m.mount(el, { en: root.lang === 'en', audio: () => audio, onPlay: f => played.push(f) }));
+  }, '80% 0px');
 
-  function finishShell() {
-    if (NP.motion.initHero) NP.motion.initHero();
-    NP.addFrame(function (dt) { NP.smoothScroll.update(dt); }, 0);
-    NP.addFrame(function (dt) { NP.scroll.update(dt); }, 1);
-    NP.addFrame(function () { nav.update(); }, 6);
-    NP.start();
-    NP.shellReady = true;
-    // 下方内容先应用完整样式，再建立观察器和读取布局，首屏动画不必等它们
-    stylesLoaded.then(function () {
-      requestAnimationFrame(function () { setTimeout(finishContent, 0); });
-    });
-  }
-
-  function finishContent() {
-    if (NP.sections) { NP.sections.onPrepare(sectionPrepared); NP.sections.init(); }
-    NP.motion.init();
-    NP.github.init();
-    NP.onResize(relayout);
-
-    if (window.ResizeObserver) {
-      var t = 0;
-      var lastH = document.documentElement.scrollHeight;
-      new ResizeObserver(function () {
-        var h = document.documentElement.scrollHeight;
-        if (Math.abs(h - lastH) < 2) return;
-        lastH = h;
-        clearTimeout(t);
-        t = setTimeout(relayout, 120);
-      }).observe($('#main'));
-    }
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
-    if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () {
-      if (!NP.baseReady) return;
-      NP.measure(true);
-      if (NP.phones && NP.phones.list) NP.phones.list.forEach(function (phone) {
-        if (phone.cover) phone.cover.dirty = true;
-        if (phone.page) phone.page.dirty = true;
-      });
-    });
-    window.addEventListener('load', relayout);
-
-    NP.contentReady = true;
-  }
-
-  var previewsStarted = false;
-  function bootPreviews() {
-    if (previewsStarted) return;
-    previewsStarted = true;
-    var styles = $$('link[data-deferred-style]');
-    var pending = styles.length;
-    function afterStyles() {
-      // 先让浏览器应用完整样式，再测量演示区域，避免在脚本任务中同步重排整页
-      requestAnimationFrame(function () { requestAnimationFrame(function () {
-        document.documentElement.classList.add('np-styles-ready');
-        setTimeout(startJobs, 0);
-      }); });
-    }
-    function styleReady(state, link, failed) {
-      if (state.ready || state.current !== link) return;
-      state.ready = true;
-      state.original._npReady = true;
-      link.dataset.ready = failed ? 'error' : 'true';
-      if (failed) document.documentElement.classList.add('np-style-error');
-      else link.media = 'all';
-      if (--pending === 0) afterStyles();
-    }
-    function styleFailed(state, link) {
-      if (state.ready || state.current !== link || link._npStyleFailed) return;
-      link._npStyleFailed = true;
-      if (state.attempts >= 3) { styleReady(state, link, true); return; }
-      setTimeout(function () {
-        if (state.ready || state.current !== link) return;
-        var retry = document.createElement('link');
-        retry.rel = 'stylesheet';
-        retry.href = state.src;
-        retry.media = 'print';
-        retry.setAttribute('data-deferred-style', '');
-        state.attempts++;
-        watchStyle(state, retry);
-        if (link.parentNode) link.parentNode.insertBefore(retry, link.nextSibling);
-        else document.head.appendChild(retry);
-        link.remove();
-      }, state.attempts === 1 ? 250 : 750);
-    }
-    function watchStyle(state, link) {
-      state.current = link;
-      link.addEventListener('load', function () { styleReady(state, link); }, { once: true });
-      link.addEventListener('error', function () { styleFailed(state, link); }, { once: true });
-      if (link.sheet || link.dataset.ready === 'true' || link.dataset.ready === true) styleReady(state, link);
-      else if (link.dataset.ready === 'error') styleFailed(state, link);
-    }
-    if (!pending) afterStyles();
-    styles.forEach(function (link) {
-      watchStyle({ original: link, src: link.href, attempts: 1, ready: false }, link);
-    });
-  }
-
-  function startJobs() {
-    initFontLoading();
-    fadeImages();
-    NP.measure(true);
-    NP.demos.init();
-    relayout();
-    NP.baseReady = true;
-    stylesReady();
-    if (!window.IntersectionObserver) { NP.preparePreviews(); return; }
-    var observer = new IntersectionObserver(function (entries) {
-      if (entries.some(function (entry) { return entry.isIntersecting; })) { NP.preparePreviews(); observer.disconnect(); }
-    }, { rootMargin: '1600px 0px' });
-    $$(previewSelector).forEach(function (el) { observer.observe(el); });
-  }
-
-  var stylesReady;
-  var stylesLoaded = new Promise(function (resolve) { stylesReady = resolve; });
-  var previewRequest;
-  var previewRetry = 0;
-  var previewModules;
-  function loadPreviewModules() {
-    if (!previewModules) {
-      previewModules = $$('script[data-np-module]').map(function (entry) {
-        var module = { src: entry.getAttribute('data-np-module'), loaded: false, attempts: 0 };
-        // 并行下载，按依赖顺序执行，重试时不重放已执行模块的副作用
-        var preload = document.createElement('link');
-        preload.rel = 'preload';
-        preload.as = 'script';
-        preload.href = module.src;
-        preload.onerror = function () { if (!module.attempts) module.attempts = 1; };
-        document.head.appendChild(preload);
-        return module;
-      });
-    }
-    return previewModules.reduce(function (previous, module) {
-      return previous.then(function () {
-        if (module.loaded) return;
-        return new Promise(function (resolve, reject) {
-          var script = document.createElement('script');
-          script.async = false;
-          script.src = module.src;
-          module.attempts++;
-          script.onload = function () { module.loaded = true; resolve(); };
-          script.onerror = function () {
-            script.remove();
-            var error = new Error('Unable to load ' + module.src);
-            error.previewModule = true;
-            error.retryable = module.attempts < 3;
-            error.attempt = module.attempts;
-            reject(error);
-          };
-          document.head.appendChild(script);
-        });
-      });
-    }, Promise.resolve());
-  }
-  NP.preparePreviews = function () {
-    if (previewRequest) return previewRequest;
-    clearTimeout(previewRetry);
-    previewRetry = 0;
-    var fontStyles = fontGroups.map(loadFonts);
-    previewRequest = Promise.all([stylesLoaded, loadPreviewModules()].concat(fontStyles)).then(function () {
-      return new Promise(startPreviewJobs);
-    }).then(function () {
-      document.documentElement.classList.remove('np-preview-error');
-    });
-    previewRequest.catch(function (error) {
-      document.documentElement.classList.add('np-preview-error');
-      if (!error || !error.previewModule || !error.retryable) return;
-      previewRequest = null;
-      previewRetry = setTimeout(function () {
-        previewRetry = 0;
-        if (!previewRequest) NP.preparePreviews();
-      }, error.attempt === 1 ? 250 : 750);
-    });
-    return previewRequest;
-  };
-
-  function startPreviewJobs(resolve, reject) {
-    var jobs = [
-      function () {
-        NP.phones.init();
-        if (NP.playerPreview) NP.playerPreview.init();
-      },
-      function () { if (NP.themes) NP.themes.init(); },
-      function () { if (NP.dsp) NP.dsp.init(); },
-      function () { if (NP.appPreview) NP.appPreview.init(); },
-      function () { if (NP.appMotion) NP.appMotion.init(); },
-      function () { if (NP.appGlass) NP.appGlass.init(); },
-      function () { if (NP.desktop) NP.desktop.init(); },
-      function () {
-        if (window.ResizeObserver && NP.desktopSim && NP.desktopSim.sim) new ResizeObserver(function () { NP.desktopSim.sim.layout(); }).observe($('#deskScreen'));
-        NP.measure(true);
-        relayout();
-        NP.booted = true;
-        document.documentElement.classList.add('np-ready');
-        resolve();
-      },
-    ];
-    // 每个预览之间交还主线程，首屏绘制和用户输入不必等整组初始化结束
-    function next() {
-      var job = jobs.shift();
-      if (!job) return;
-      try { job(); } catch (error) { reject(error); return; }
-      setTimeout(next, 0);
-    }
-    requestAnimationFrame(function () { setTimeout(next, 0); });
-  }
-
-  function scheduleShell() {
-    requestAnimationFrame(function () { setTimeout(bootShell, 0); });
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scheduleShell);
-  else scheduleShell();
-  if (document.readyState === 'complete') bootPreviews();
-  else document.addEventListener('DOMContentLoaded', bootPreviews, { once: true });
+  /* ---------- 控件 ---------- */
+  $('#theme').addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('np-theme', next); } catch { /* 隐私模式下存不了就算了 */ }
+  });
+  $('#tr').addEventListener('click', e => {
+    const hidden = $('.song').classList.toggle('hide-tr');
+    e.currentTarget.setAttribute('aria-pressed', String(!hidden));
+  });
+  $('.btn--more').addEventListener('click', () => { $('.more').open = true; });
+  // Intel 的 Mac 换成 Intel 安装包。只有 Chromium 内核的浏览器会说，其余的默认给 Apple 芯片版
+  if (root.dataset.os === 'mac') navigator.userAgentData?.getHighEntropyValues(['architecture']).then(v => { if (v.architecture === 'x86') root.dataset.cpu = 'x86'; }, () => {});
+  if (/Mac/.test(navigator.platform)) for (const k of $$('kbd[data-mod]')) k.textContent = '⌘';
 })();

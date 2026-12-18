@@ -31,6 +31,13 @@ export function validateSnapshot(value) {
       integer(value[key].stats.count) && value[key].stats.count > 0 && integer(value[key].stats.total) && value[key].stats.limited === false));
 }
 
+// 仓库里还会发布人声分离模型等附件，releases/latest 可能指向它们；只认带安装包的 App 正式版
+export function newestAppRelease(list, key) {
+  const app = list.filter(release => release && !release.draft && !release.prerelease && /^NeriPlayer-/.test(release.tag_name || '') &&
+    Array.isArray(release.assets) && release.assets.some(asset => installer(asset.name, key)));
+  return app.sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at))[0];
+}
+
 function compactBody(body) {
   const lines = String(body || '').split(/\r?\n/);
   const changes = lines.filter(line => /^\*\s+.+?\s+by\s+@[\w-]+\s+in\s+https:\/\//.test(line));
@@ -51,15 +58,18 @@ function compactRelease(value, key) {
   return release;
 }
 
-async function collectStats(request, repo) {
+async function collectReleases(request, repo, key) {
   let count = 0, total = 0;
   const seen = new Set();
+  const published = [];
   for (let page = 1; page <= 20; page++) {
     const list = await request(`repos/${repo}/releases?per_page=100&page=${page}`);
     if (!Array.isArray(list)) throw new Error(repo + ': invalid release history');
     for (const release of list) {
       if (!integer(release.id) || seen.has(release.id) || release.draft || !Array.isArray(release.assets)) throw new Error(repo + ': inconsistent release history');
       seen.add(release.id);
+      published.push(release);
+      if (!/^NeriPlayer-/.test(release.tag_name || '')) continue;
       count++;
       for (const asset of release.assets) {
         if (typeof asset.name !== 'string' || !integer(asset.download_count)) throw new Error(repo + ': invalid download statistics');
@@ -67,7 +77,11 @@ async function collectStats(request, repo) {
       }
     }
     if (!Number.isSafeInteger(total)) throw new Error(repo + ': download count is outside the safe integer range');
-    if (list.length < 100) return { count, total, limited: false };
+    if (list.length < 100) {
+      const latest = newestAppRelease(published, key);
+      if (!latest) throw new Error(repo + ': no published app release with installers');
+      return { latest, stats: { count, total, limited: false } };
+    }
   }
   throw new Error(repo + ': release history pagination did not complete');
 }
@@ -76,14 +90,14 @@ export async function buildSnapshot(request, now = new Date(), { siteRevision } 
   if (siteRevision !== undefined && !revision(siteRevision)) throw new Error('site_revision must be a 40-character Git commit SHA');
   const [repository, android, desktop] = await Promise.all([
     request('repos/' + repositories.android),
-    Promise.all([request('repos/' + repositories.android + '/releases/latest'), collectStats(request, repositories.android)]),
-    Promise.all([request('repos/' + repositories.desktop + '/releases/latest'), collectStats(request, repositories.desktop)]),
+    collectReleases(request, repositories.android, 'android'),
+    collectReleases(request, repositories.desktop, 'desktop'),
   ]);
   const result = {
     schema: 1, fetched_at: now.toISOString(),
     repository: { stargazers_count: repository.stargazers_count, forks_count: repository.forks_count },
-    android: { latest: compactRelease(android[0], 'android'), stats: android[1] },
-    desktop: { latest: compactRelease(desktop[0], 'desktop'), stats: desktop[1] },
+    android: { latest: compactRelease(android.latest, 'android'), stats: android.stats },
+    desktop: { latest: compactRelease(desktop.latest, 'desktop'), stats: desktop.stats },
   };
   if (siteRevision !== undefined) result.site_revision = siteRevision.toLowerCase();
   if (!validateSnapshot(result)) throw new Error('GitHub snapshot validation failed');

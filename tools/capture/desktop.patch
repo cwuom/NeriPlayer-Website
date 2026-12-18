@@ -1,0 +1,46 @@
+diff --git a/src/dev/browserPreview.ts b/src/dev/browserPreview.ts
+index 024ea7a..3d402f4 100644
+--- a/src/dev/browserPreview.ts
++++ b/src/dev/browserPreview.ts
+@@ -4,17 +4,13 @@ import { mockIPC, mockWindows } from '@tauri-apps/api/mocks'
+ 
+ const COVER_HUES = [12, 38, 160, 205, 262, 318]
+ 
++const COVER_KEYS = ['startrail','two-am','polaris','paper-planets','seaside-signal','daylight-route','cat-soda','low-orbit','rain-radio','goodnight-train']
+ function sampleCover(index: number): string {
+-  const hue = COVER_HUES[index % COVER_HUES.length]
+-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${hue},62%,62%)"/><stop offset="1" stop-color="hsl(${(hue + 40) % 360},55%,32%)"/></linearGradient></defs><rect width="240" height="240" fill="url(#g)"/></svg>`
+-  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
++  return `/__covers/${COVER_KEYS[index % COVER_KEYS.length]}.jpg`
+ }
+ 
+-const SAMPLE_TITLES = [
+-  '夜に駆ける', 'Blue Hour', '晴天', 'Lemon', 'Wonderwall', '稻香', 'Clair de Lune', 'Shape of You',
+-  '紅蓮華', '起风了', 'Nightcall', 'Golden Hour', '可能否', 'Merry-Go-Round', 'Feather', '春日影',
+-]
+-const SAMPLE_ARTISTS = ['YOASOBI', 'TXT', '周杰伦', '米津玄師', 'Oasis', 'Debussy', 'Kavinsky', 'JVKE', '木小雅', '久石譲']
++const SAMPLE_TITLES = ['星轨', '02:00 AM', 'Polaris', 'Paper Planets', '海边的信号', '白昼航线', '猫与汽水', 'Low Orbit', '雨后电台', '晚安，列车']
++const SAMPLE_ARTISTS = ['Neri Line', 'Lumen Drift', 'Northbound', 'Velvet Orbit', 'Glass Harbor', 'Sora Atlas', 'Soda Cat', 'Mellow Circuit', 'Paper Satellite', 'Neri Line']
+ 
+ function sampleTracks(count: number) {
+   return Array.from({ length: count }, (_, index) => ({
+@@ -246,5 +242,9 @@ function respond(cmd: string, args?: Record<string, unknown>): unknown {
+ 
+ export function installBrowserPreview() {
+   mockWindows('main')
+-  mockIPC((cmd, args) => respond(cmd, args as Record<string, unknown> | undefined), { shouldMockEvents: true })
++  mockIPC((cmd, args) => {
++    const site = (window as any).__SITE_MOCK
++    if (cmd in site) { const v = site[cmd]; return typeof v === 'function' ? v(args) : v }
++    return respond(cmd, args as Record<string, unknown> | undefined)
++  }, { shouldMockEvents: true })
+ }
+diff --git a/src/main.ts b/src/main.ts
+index 10fe428..1f484bd 100644
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -1,3 +1,4 @@
++import './__site_mock'
+ import { createApp } from 'vue'
+ import { createLogger } from '@/utils/logger'
+ import { createPinia } from 'pinia'

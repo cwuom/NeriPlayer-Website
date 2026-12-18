@@ -44,6 +44,11 @@ jobs:
             node tools/build-github-snapshot.mjs
           fi
 
+      # 版本号和下载地址写进页面里，浏览器打开时不用再请求 GitHub
+      - name: Build pages
+        if: steps.metadata.outputs.deploy == 'true'
+        run: node tools/build.mjs
+
       # 仅收集公开站点资源，生成工具和仓库文件不进入发布目录
       - name: Collect site files
         if: steps.metadata.outputs.deploy == 'true'
