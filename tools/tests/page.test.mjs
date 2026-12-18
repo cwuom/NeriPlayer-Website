@@ -61,3 +61,9 @@ test('脚本加上的状态名不和带样式的段落重名', () => {
   assert.ok(states.has('is-singing'));
   assert.deepEqual([...states].filter(s => bare.has(s) && fixed.has(s)), []);
 });
+
+test('滑过头露出的底色接得上首尾，点按时没有系统的方块高亮', () => {
+  const html = readFileSync(new URL('assets/css/main.css', root), 'utf8').match(/^html \{([^}]*)\}/m)[1];
+  assert.match(html, /background: var\(--night\)/);
+  assert.match(html, /-webkit-tap-highlight-color: transparent/);
+});

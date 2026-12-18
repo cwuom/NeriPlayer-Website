@@ -11,7 +11,7 @@
 /* 任何不存在的地址都会返回这一页，所以样式写在页内，资源用根路径 */
 @font-face { font-family: "Neri Display"; src: url(/assets/fonts/neri-display.woff2) format("woff2"); font-weight: 700; font-display: swap; }
 * { box-sizing: border-box; }
-html { background: #0c0c20; color-scheme: dark; }
+html { background: #0c0c20; color-scheme: dark; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
 body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; align-items: center; padding: 60px clamp(20px, 8vw, 120px); overflow: hidden; position: relative; font: 400 17px/1.8 "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei UI", "Noto Sans CJK SC", system-ui, sans-serif; color: #f1eefb; background: linear-gradient(#0c0c20 30%, #1a1740 78%, #352b63); }
 svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke-linecap: round; }
 main { position: relative; }
@@ -19,6 +19,7 @@ h1 { margin: 0; font: 700 clamp(38px, 6.4vw, 84px)/1.2 "Neri Display", "PingFang
 p { margin: 18px 0 0; color: #b9b3d6; overflow-wrap: anywhere; }
 a { display: inline-flex; align-items: center; min-height: 52px; margin-top: 30px; padding: 0 24px; border-radius: 26px; font-weight: 600; text-decoration: none; color: #0c0c20; background: #f1eefb; }
 a:focus-visible { outline: 3px solid #cfc6ff; outline-offset: 3px; }
+a:active { opacity: .7; }
 </style>
 </head>
 <body>

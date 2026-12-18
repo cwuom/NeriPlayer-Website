@@ -22,7 +22,12 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; background: var(--bg); }
+/* 页面首尾都是夜空，滑过头时露出来的是这里的底色，要和它们接得上 */
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; background: var(--night); -webkit-tap-highlight-color: transparent; }
+/* 鼠标和触控板滑到头就停住；触屏不管，留着下拉刷新 */
+@media (hover: hover) and (pointer: fine) { html { overscroll-behavior-y: none; } }
+/* 系统的点按高亮是个方块，跟圆角对不上，换成按下时变淡 */
+:is(a, button, summary):active { opacity: .7; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body { margin: 0; font: 400 17px/1.8 var(--body); color: var(--ink); background: var(--bg); overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
 :root[lang="en"] body { line-height: 1.65; }

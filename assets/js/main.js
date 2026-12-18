@@ -295,7 +295,8 @@
   const under = new Set();
   watch($$('[data-nav]'), (el, on) => {
     under[on ? 'add' : 'delete'](el);
-    const tone = [...under].pop()?.dataset.nav || 'page';
+    // 在最顶上往下拉时，首屏会离开顶栏，这时仍按夜空算
+    const tone = [...under].pop()?.dataset.nav || (scrollY > 0 ? 'page' : 'night');
     nav.dataset.tone = tone;
     const page = getComputedStyle(root);
     tint.content = tone === 'page' ? page.getPropertyValue('--bg').trim() : '#0c0c20';
