@@ -63,6 +63,22 @@ test('model uploads, prereleases and drafts never replace the newest app release
   assert.equal(value.android.stats.count, 3, 'model uploads do not count as app releases');
 });
 
+test('the iOS preview travels with the Android release but cannot stand in for it', async () => {
+  const { newestAppRelease, buildSnapshot, validateSnapshot } = await module();
+  const app = release(repos[0]);
+  const ipa = { ...app.assets[0], name: 'NeriPlayer-1.2.3-iOS-preview.ipa', browser_download_url: `https://github.com/${repos[0]}/releases/download/NeriPlayer-1.2.3/NeriPlayer-1.2.3-iOS-preview.ipa` };
+  const only = { ...app, id: 9, published_at: '2026-12-31T00:00:00Z', assets: [ipa] };
+  assert.equal(newestAppRelease([only, app], 'android'), app);
+  const value = await buildSnapshot(async path => {
+    const result = structuredClone(await request(path));
+    if (isHistory(path) && !path.includes('Desktop')) result[0].assets.push(ipa);
+    return result;
+  });
+  assert.ok(value.android.latest.assets.some(asset => asset.name === ipa.name));
+  value.android.latest.assets = value.android.latest.assets.filter(asset => asset.name === ipa.name);
+  assert.equal(validateSnapshot(value), false);
+});
+
 test('history pagination keeps cumulative statistics beyond the first one hundred releases', async () => {
   const { buildSnapshot } = await module();
   const calls = [];

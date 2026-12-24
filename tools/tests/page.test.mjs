@@ -42,6 +42,23 @@ test('每个系统都有一键下载，直接指向安装包', () => {
   }
 });
 
+test('iOS 有自己的按钮：正式版附带安装包时直接下载，没有时带去安装说明', () => {
+  const ipa = { name: 'NeriPlayer-x-iOS-preview.ipa', browser_download_url: 'https://github.com/cwuom/NeriPlayer/releases/download/x/NeriPlayer-x-iOS-preview.ipa', size: 9e6, digest: null };
+  const next = structuredClone(data);
+  next.android.latest.assets = [...next.android.latest.assets.filter(x => !/ipa$/.test(x.name)), ipa];
+  const bare = structuredClone(next);
+  bare.android.latest.assets.pop();
+  const button = d => render({ lang: 'zh', data: d, asset: x => x }).match(/data-for="ios"[^>]* href="([^"]*)"/)[1];
+  assert.equal(button(next), ipa.browser_download_url);
+  assert.match(button(bare), /#iphone-和-ipad预览版$/);
+});
+
+test('尝鲜版的标记在下一个正式版发布后自己消失', () => {
+  const at = published_at => { const d = structuredClone(data); d.android.latest.published_at = published_at; return render({ lang: 'zh', data: d, asset: x => x }); };
+  assert.ok(at('2026-12-22T00:00:00Z').includes('tag--soon'));
+  assert.ok(!at('2027-01-01T00:00:00Z').includes('tag--soon'));
+});
+
 test('逐字时间按顺序排列，没有超出歌曲长度', () => {
   let last = 0;
   for (const [from, to, words, starts] of SONG) {

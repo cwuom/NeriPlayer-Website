@@ -1,40 +1,106 @@
 #!/usr/bin/env node
-// 截取桌面端界面。数据是演示用的假数据，见 site-mock.ts
-// 准备：另外克隆一份 NeriPlayer-Desktop（不要在正在开发的目录里改），然后在那份里
-//   git apply <本目录>/desktop.patch
-//   cp <本目录>/site-mock.ts src/__site_mock.ts
-//   cp -r <本仓库>/assets/img/covers public/__covers
-//   npm i && NERI_DEV_PORT=1477 npx vite
-// 用法：CHROME=<Chrome 可执行文件> node tools/capture/desktop.mjs <输出目录>
+// 截取桌面端界面，数据是演示歌曲
+// 准备：另外准备一份发布版的 NeriPlayer-Desktop（不要用正在开发的目录），装好依赖和 vendor 子模块，然后
+//   python3 tools/capture/desktop-demo.py <那份副本>
+// 用法：CHROME=<chrome-headless-shell> node tools/capture/desktop.mjs <那份副本> <输出目录> [只截这几张，逗号隔开]
 // 需要 playwright-core，可以用 PLAYWRIGHT_FROM 指向已经装好它的 node_modules
+import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { mkdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const req = createRequire(process.env.PLAYWRIGHT_FROM ? join(process.env.PLAYWRIGHT_FROM, 'noop.js') : import.meta.url);
 const { chromium } = req('playwright-core');
-const chrome = process.env.CHROME;
-const out = join(process.argv[2], 'desk');
+const app = resolve(process.argv[2]);
+const out = join(resolve(process.argv[3]), 'desk');
+const only = process.argv[4]?.split(',');
+const covers = fileURLToPath(new URL('../../assets/img/covers/', import.meta.url));
+const PORT = 1477;
 mkdirSync(out, { recursive: true });
 
-const b=await chromium.launch({executablePath:chrome,headless:true,args:['--hide-scrollbars','--force-color-profile=srgb']});
-async function run(lang,theme){
-  const ctx=await b.newContext({viewport:{width:1280,height:800},deviceScaleFactor:2,colorScheme:theme}); const p=await ctx.newPage(); const tag=`${theme}-${lang}`;
-  await p.route('https://covers.neri.invalid/__covers/*',r=>r.fulfill({contentType:'image/jpeg',body:readFileSync(new URL('../../assets/img/covers/'+r.request().url().split('/').pop(),import.meta.url))}));
-  await p.addInitScript(([l,t])=>{localStorage.setItem('locale',l==='en'?'en':'zh-CN');localStorage.setItem('theme-mode',t);const D=Date;const base=new D(2026,11,18,20,12,0).getTime()-D.now();globalThis.Date=class extends D{constructor(...a){a.length?super(...a):super(D.now()+base)}static now(){return D.now()+base}}},[lang,theme]);
-  await p.goto(`http://localhost:1477/?lang=${lang}`,{waitUntil:'networkidle'}); await p.waitForSelector('main.content'); await p.waitForTimeout(800);
-  const app=(f,...a)=>p.evaluate(f,...a);
-  const push=async(r,sel='main.content')=>{await app(r=>document.querySelector('#app').__vue_app__.config.globalProperties.$router.push(r),r);await p.waitForSelector(sel);await p.waitForTimeout(1300)};
-  const shot=async n=>{await p.mouse.move(700,3);await p.waitForTimeout(250);await p.screenshot({path:`${out}/${n}-${tag}.png`})};
-  await app(async()=>{const pl=document.querySelector('#app').__vue_app__.config.globalProperties.$pinia._s.get('player');const q=window.__SITE_QUEUE;pl.playAll(q,q[0].id);await new Promise(r=>setTimeout(r,600));await pl.play(q[0],'local',30600);pl.updateAudioEffectsProfile?.({enabled:true});pl.setAudioEffectsPreset?.('rock')});
-  await push('/');await shot('home'); await push('/explore');await shot('explore'); await push('/playlist/local/1');await shot('playlist');
-  await push('/stats');await p.waitForTimeout(800);await shot('stats');
-  await app(()=>{const m=[...document.querySelectorAll('main.content *')].find(e=>/mood/i.test(String(e.className))&&e.getBoundingClientRect().height>120);m&&m.scrollIntoView({block:'center'})});await p.waitForTimeout(500);await shot('mood');
-  await push('/settings?section=audio_effects');await shot('effects');
-  await push('/settings?section=shortcuts');await shot('shortcuts'); await push('/settings?section=desktop_lyrics');await shot('dlyrics');
-  await push('/'); await app(()=>{const e=[...document.querySelectorAll('footer .material-symbols-rounded, .mini-player .material-symbols-rounded, .player-bar .material-symbols-rounded')].find(e=>/group/.test(e.textContent));e&&e.closest('button').click()});await p.waitForTimeout(900);await shot('together');await p.keyboard.press('Escape');
-  if(theme==='light'){await push('/');await p.keyboard.press('Meta+KeyP');await p.waitForSelector('.now-playing');await p.waitForTimeout(2600);await p.mouse.move(30,790);await p.waitForTimeout(400);
-    await p.addStyleTag({content:'.lyrics-view,.waveform-container,.np-time,.play-icon-inner{visibility:hidden!important}'});await p.waitForTimeout(300);await p.screenshot({path:`${out}/npplate-${tag}.png`})}
-  await ctx.close();
+const vite = spawn(process.execPath, [join(app, 'node_modules/vite/bin/vite.js'), '--host', '127.0.0.1'], { cwd: app, env: { ...process.env, NERI_DEV_PORT: String(PORT) }, stdio: ['ignore', 'ignore', 'inherit'] });
+process.on('exit', () => vite.kill());
+for (let i = 0; i < 80; i++) {
+  if (await fetch(`http://127.0.0.1:${PORT}/`).then(r => r.ok, () => false)) break;
+  await new Promise(r => setTimeout(r, 250));
 }
-await Promise.all([run('zh','light'),run('zh','dark')]); await Promise.all([run('en','light'),run('en','dark')]); await b.close();
+
+const browser = await chromium.launch({ executablePath: process.env.CHROME, headless: true, args: ['--hide-scrollbars', '--force-color-profile=srgb', '--use-angle=metal', '--enable-gpu'] });
+
+async function open(lang, theme) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2, colorScheme: theme });
+  const page = await context.newPage();
+  page.on('pageerror', e => console.log(lang, theme, e.message.slice(0, 200)));
+  await page.route('https://covers.neri.invalid/*', r => r.fulfill({ contentType: 'image/jpeg', headers: { 'access-control-allow-origin': '*' }, body: readFileSync(covers + r.request().url().split('/').pop()) }));
+  await page.addInitScript(([l, t]) => {
+    localStorage.setItem('locale', l === 'en' ? 'en' : 'zh-CN');
+    localStorage.setItem('theme-mode', t);
+    localStorage.setItem('preview:netease-login', '1');
+    const D = Date;
+    const ahead = new D(2026, 11, 24, 20, 12, 0).getTime() - D.now();
+    globalThis.Date = class extends D { constructor(...a) { a.length ? super(...a) : super(D.now() + ahead); } static now() { return D.now() + ahead; } };
+  }, [lang, theme]);
+  await page.goto(`http://127.0.0.1:${PORT}/?lang=${lang}`, { waitUntil: 'load' });
+  await page.waitForSelector('main.content', { timeout: 60000 });
+  await page.waitForTimeout(1500);
+  const push = async (to, ms = 1500) => { await page.evaluate(r => { document.querySelector('#app').__vue_app__.config.globalProperties.$router.push(r); }, to); await page.waitForTimeout(ms); };
+  const want = name => !only || only.includes(name);
+  const shot = async name => { await page.mouse.move(700, 3); await page.waitForTimeout(300); await page.screenshot({ path: `${out}/${name}-${theme}-${lang}.png` }); };
+  await page.evaluate(async () => {
+    const player = document.querySelector('#app').__vue_app__.config.globalProperties.$pinia._s.get('player');
+    const songs = await window.__TAURI_INTERNALS__.invoke('get_playlist_tracks', {});
+    const queue = songs.map(x => ({ id: x.id, title: x.title, artist: x.artist, album: x.album, durationMs: x.duration_ms, coverUrl: x.cover_url, audioUrl: `/Users/neri/Music/${x.id}.flac`, source: 'local' }));
+    await player.playAll(queue, queue[0].id);
+  });
+  await page.waitForTimeout(500);
+  return { page, push, shot, want, close: () => context.close() };
+}
+
+async function run(lang, theme) {
+  const { page, push, shot, want, close } = await open(lang, theme);
+  // 演示曲放到 0:30.6，和其他截图停在同一刻
+  const hold = async () => { await page.evaluate(() => { document.querySelector('#app').__vue_app__.config.globalProperties.$pinia._s.get('player').seekTo(30200); }); await page.waitForTimeout(250); };
+  for (const [name, to] of [
+    ['home', '/'], ['playlist', '/playlist/local/1'], ['server', '/library?tab=my_music'],
+    ['shortcuts', '/settings?section=shortcuts'], ['dlyrics', '/settings?section=desktop_lyrics'],
+  ]) if (want(name)) {
+    await push(to, 2000);
+    if (name === 'server') { await page.locator('main.content').getByText(lang === 'en' ? 'Music servers' : '音乐服务器', { exact: true }).first().click(); await page.waitForTimeout(1500); }
+    await hold();
+    await shot(name);
+  }
+  if (want('karaoke') || (theme === 'light' && want('npplate'))) {
+    await push('/', 600);
+    await page.keyboard.press('Meta+KeyP');
+    await page.waitForSelector('.now-playing');
+    await page.waitForTimeout(2500);
+  }
+  if (want('karaoke')) {
+    // 先让假后端「下载」完模型，装好后会自己打开
+    await page.getByRole('button', { name: lang === 'en' ? 'Karaoke' : '卡拉 OK', exact: true }).first().click();
+    await page.waitForTimeout(500);
+    await page.locator('.karaoke-panel').getByRole('button', { name: /MB/ }).click();
+    await page.waitForTimeout(6000);
+    await hold();
+    await page.mouse.move(30, 790);
+    await page.waitForTimeout(800);
+    await hold();
+    await page.waitForTimeout(500);
+    await page.screenshot({ path: `${out}/karaoke-${theme}-${lang}.png` });
+  }
+  if (theme === 'light' && want('npplate')) {
+    // 首屏那张底图：歌词、进度和播放键由网页自己画，这里先藏起来
+    if (want('karaoke')) { await page.getByRole('button', { name: lang === 'en' ? 'Karaoke' : '卡拉 OK', exact: true }).first().click(); await page.waitForTimeout(500); }
+    await page.addStyleTag({ content: '.lyrics-view,.waveform-container,.np-time,.play-icon-inner{visibility:hidden!important}' });
+    await page.mouse.move(30, 790);
+    await page.waitForTimeout(500);
+    await page.screenshot({ path: `${out}/npplate-${theme}-${lang}.png` });
+  }
+  await close();
+}
+
+const jobs = [['zh', 'light'], ['zh', 'dark'], ['en', 'light'], ['en', 'dark']];
+await Promise.all(jobs.map(job => run(...job)));
+await browser.close();
+vite.kill();

@@ -24,6 +24,8 @@ node tools/serve.mjs 6060      # 打开 http://localhost:6060，保存后自动�
 
 `index.html` 和 `en/index.html` 是生成出来的，不要直接改。版本号、下载地址和下载量来自 `assets/data/github.json`，部署时由 `tools/build-github-snapshot.mjs` 更新，只认 `NeriPlayer-*` 的正式版。
 
+页面上的「尝鲜版」标记，表示功能已经合并、还没进安卓正式版：正式版的发布时间早于 `src/page.mjs` 里的 `WRITTEN` 才显示，写了新功能就把这个时间改到合并之后。iOS 按钮在发布页附带 `iOS-preview` 安装包后会自动变成直接下载。
+
 改过标题文字后，标题字体要重新取字（需要 `fonttools`、`brotli` 和 MiSans Bold）：
 
 ```sh
@@ -34,11 +36,12 @@ python tools/build-font.py <MiSans-Bold.woff2>   # 加 --check 只检查有没�
 
 截图都来自真实界面，歌曲和封面是演示用的。
 
-1. 桌面端：`tools/capture/desktop.mjs`，准备步骤写在文件开头。
+1. 桌面端：`tools/capture/desktop.mjs`，准备步骤写在文件开头。音效、情绪、统计和一起听的局部图（`crop-*`）是旧版界面里裁的，要重拍得先给它补上这几页。
 2. 安卓端：在模拟器里导入演示歌曲，存成 `phone/<页面>-<zh|en>.png`（1344x2992，跟着网站深浅色换的页面在后面加 `-light`、`-dark`）和 `tablet/np-<zh|en>.png`（2560x1600）。导入完成页要真的搜歌才会出现，拍完用 `python tools/capture/import-deck.py <截图>` 把专辑封面换成演示封面。
 3. 裁切和压缩：`python tools/capture/crop.py <截图目录>`，再 `python tools/build-shots.py <截图目录>`。
-4. 分享图：预览服务开着时运行 `node tools/make-images.mjs`。
-5. 应用图标：`python tools/build-icons.py <NeriPlayer 源码目录>`。
+4. 模组和 iPhone：`python tools/capture/mod-phones.py <NeriPlayer 源码目录>`、`python tools/capture/ios-devices.py <NeriPlayer 源码目录>`。自带模组的名字、颜色和图标在 `src/mods.mjs`。
+5. 分享图：预览服务开着时运行 `node tools/make-images.mjs`。
+6. 应用图标：`python tools/build-icons.py <NeriPlayer 源码目录>`。
 
 ## 测试
 

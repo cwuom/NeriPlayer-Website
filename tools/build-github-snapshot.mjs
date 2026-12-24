@@ -11,8 +11,11 @@ const integer = value => Number.isSafeInteger(value) && value >= 0;
 const revision = value => typeof value === 'string' && /^[a-f0-9]{40}$/i.test(value);
 const official = (url, repo, prefix) => typeof url === 'string' && url.startsWith(`https://github.com/${repo}/${prefix}`) && !/[\s"<>]/.test(url);
 const digest = value => value == null || value === '' || typeof value === 'string' && /^sha256:[a-f0-9]{64}$/i.test(value);
-const installer = (name, key) => typeof name === 'string' && (key === 'android' ? /\.apk$/i.test(name) :
+const installer = (name, key) => typeof name === 'string' && (key === 'android' ? /\.apk$|iOS-preview.*\.ipa$/i.test(name) :
   /(?:setup\.exe|\.msi|(?:aarch64|arm64|x64|x86_64|intel).*\.dmg|\.deb|\.rpm|\.AppImage(?:\.tar\.gz)?)$/i.test(name));
+
+// iOS 预览版跟着安卓的发布一起附带，只有它一个不算完整的安卓版本
+const complete = (assets, key) => assets.some(asset => installer(asset.name, key) && !/\.ipa$/i.test(asset.name));
 
 function validateRelease(release, key) {
   const repo = repositories[key];
@@ -20,7 +23,7 @@ function validateRelease(release, key) {
       !official(release.html_url, repo, 'releases/') || typeof release.body !== 'string' || !Array.isArray(release.assets) || !release.assets.length) return false;
   if (!release.assets.every(asset => asset && typeof asset.name === 'string' && installer(asset.name, key) &&
       official(asset.browser_download_url, repo, 'releases/download/') && integer(asset.size) && asset.size > 0 && digest(asset.digest))) return false;
-  return true;
+  return complete(release.assets, key);
 }
 
 export function validateSnapshot(value) {
@@ -34,7 +37,7 @@ export function validateSnapshot(value) {
 // 仓库里还会发布人声分离模型等附件，releases/latest 可能指向它们；只认带安装包的 App 正式版
 export function newestAppRelease(list, key) {
   const app = list.filter(release => release && !release.draft && !release.prerelease && /^NeriPlayer-/.test(release.tag_name || '') &&
-    Array.isArray(release.assets) && release.assets.some(asset => installer(asset.name, key)));
+    Array.isArray(release.assets) && complete(release.assets, key));
   return app.sort((a, b) => Date.parse(b.published_at) - Date.parse(a.published_at))[0];
 }
 

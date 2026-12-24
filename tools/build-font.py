@@ -14,7 +14,7 @@ from fontTools.ttLib import TTFont
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets/fonts/neri-display.woff2"
 TAGS = {"h1", "h2", "h3", "summary"}
-CLASSES = {"nav__brand", "lyr", "split__tag", "lead__t", "rates", "dac", "dsp__name", "dsp__sets", "look__name", "undo__name", "merge", "get__btn"}
+CLASSES = {"nav__brand", "lyr", "split__tag", "lead__t", "rates", "dac", "dsp__name", "dsp__sets", "look__name", "undo__name", "merge", "get__btn", "mood", "hear", "fduo"}
 VOID = {"img", "br", "meta", "link", "input", "use", "path", "rect", "circle", "hr"}
 
 
